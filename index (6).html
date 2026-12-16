@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="কম্পিউটার সেবা, গ্রাফিক ডিজাইন, ছাপা, সিল ও অনলাইন আবেদনের সহায়তা।">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23b8402a%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2736%27 text-anchor=%27middle%27 fill=%27%23f5f0e6%27 font-family=%27serif%27%3EU%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#4a0a17">
+<title></title>
+<meta name="claude:search" content="Home page of a digital service centre offering computer work, graphic design, printing press services, seal and stamp making, and manual online application help. Bengali interface with login and registration links in the top corners.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --paper: #f5f0e6;
+  --ink: #1d1b17;
+  --muted: #6b645a;
+  --line: #d9d0bf;
+  --red: #b8402a;
+  --teal: #1f5c58;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  line-height: 1.6;
+}
+a:focus-visible, button:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+/* Top bar: login top-left, registration top-right */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px clamp(16px, 4vw, 48px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.brand { font-size: 20px; font-weight: 700; text-decoration: none; color: var(--ink); min-height: 44px; display: flex; align-items: center; }
+.logo-img { display: block; max-height: 48px; max-width: 220px; width: auto; height: auto; }
+.logo-img[hidden], .brand-name[hidden] { display: none; }
+.brand-name { font-size: 22px; font-weight: 700; }
+.admin { max-width: 1100px; margin: 0 auto; padding: 32px clamp(16px, 5vw, 64px); border-top: 1px solid var(--line); }
+.admin h2 { font-size: 22px; margin: 0 0 8px; }
+.admin .note { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.admin input[type="file"] { display: block; margin-bottom: 14px; font: inherit; }
+.btn { font: inherit; font-weight: 600; background: var(--ink); color: var(--paper); border: 0; border-radius: 6px; padding: 10px 18px; cursor: pointer; margin-right: 12px; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.link-btn { font: inherit; background: none; border: 0; color: var(--red); cursor: pointer; padding: 10px 0; }
+.subnav { display: flex; justify-content: center; gap: 28px; padding: 10px 16px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.subnav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.subnav a:hover { color: var(--red); }
+.works { max-width: 1100px; margin: 0 auto; padding: 40px clamp(16px, 5vw, 64px) 8px; }
+.works h2 { font-size: 28px; margin: 0 0 8px; }
+.works .note { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
+.works-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px 24px; }
+.work img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: #e6dccb; }
+.work h3 { font-size: 18px; margin: 12px 0 4px; }
+.work p { margin: 0; color: var(--muted); font-size: 15px; }
+.slot-img { aspect-ratio: 4 / 3; background: #efe9dc; border: 1px dashed var(--line); border-radius: 6px; display: grid; place-items: center; overflow: hidden; }
+.slot-img img { width: 100%; height: 100%; object-fit: cover; }
+.slot-empty { color: var(--muted); font-size: 14px; }
+.slot-form { display: grid; gap: 8px; margin-top: 12px; }
+.slot-form input[type='text'] { font: inherit; font-size: 16px; color: var(--ink); background: #fffdf8; border: 1px solid var(--line); border-radius: 6px; padding: 9px 12px; }
+.slot-form input[type='file'] { font: inherit; font-size: 14px; }
+.slot-form .btn { justify-self: start; }
+.work-form { display: grid; gap: 12px; max-width: 420px; margin: 12px 0 4px; }
+.work-form input[type='text'], .work-form textarea { font: inherit; font-size: 16px; color: var(--ink); background: #fffdf8; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.auth {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 9px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.auth:hover { background: var(--ink); color: var(--paper); }
+.auth.primary { background: var(--red); border-color: var(--red); color: #fff; }
+.auth.primary:hover { background: #9c3321; border-color: #9c3321; }
+
+/* Hero */
+.hero {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 72px clamp(16px, 5vw, 64px) 56px;
+}
+h1 {
+  font-size: clamp(28px, 4.2vw, 46px);
+  line-height: 1.25;
+  margin: 0 0 18px;
+  font-weight: 700;
+}
+.hero p { color: var(--muted); font-size: 17px; max-width: 52ch; margin: 0 0 28px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta a {
+  padding: 12px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+.cta a.solid { background: var(--ink); color: var(--paper); }
+.cta a:hover { opacity: 0.85; }
+
+/* Rubber-stamp mark */
+.stamp {
+  width: 220px;
+  height: 220px;
+  justify-self: center;
+  border: 4px double var(--red);
+  border-radius: 50%;
+  color: var(--red);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  transform: rotate(-8deg);
+  opacity: 0.9;
+}
+.stamp small { display: block; font-size: 14px; font-weight: 500; margin-top: 6px; }
+
+/* Services */
+.services {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px clamp(16px, 5vw, 64px) 64px;
+}
+h2 { font-size: 28px; margin: 0 0 24px; }
+.group {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 24px;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+.group h3 { margin: 0 0 6px; font-size: 19px; font-weight: 600; }
+.group .note { margin: 0; color: var(--muted); font-size: 15px; }
+.group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px 24px;
+  align-content: start;
+}
+.group li::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--teal);
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+/* Contact */
+.seals { max-width: 1100px; margin: 0 auto; padding: 40px clamp(16px, 5vw, 64px) 24px; border-top: 1px solid var(--line); }
+.seals h2 { font-size: 28px; margin: 0 0 8px; }
+.seals .note { margin: 0; color: var(--muted); font-size: 15px; }
+.seal-input { display: flex; flex-direction: column; gap: 6px; max-width: 420px; margin: 20px 0 28px; font-size: 15px; color: var(--muted); }
+.seal-input input { font: inherit; font-size: 16px; color: var(--ink); background: #fffdf8; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.seal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 32px 24px; }
+.seal-card { margin: 0; text-align: center; }
+.seal-card svg { display: block; width: 100%; max-width: 200px; height: auto; margin: 0 auto 12px; }
+.seal-card.wide svg { max-width: 260px; }
+.seal-card figcaption { font-size: 15px; font-weight: 600; }
+.seal-card .size { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
+.ink-red { color: #b8402a; }
+.ink-blue { color: #1f3a5f; }
+.samples { max-width: 1100px; margin: 0 auto; padding: 40px clamp(16px, 5vw, 64px) 24px; border-top: 1px solid var(--line); }
+.samples h2 { font-size: 28px; margin: 0 0 8px; }
+.samples .note { margin: 0 0 28px; color: var(--muted); font-size: 15px; }
+.sample-block { margin: 0 0 44px; }
+.sample-block svg { display: block; width: 100%; height: auto; border-radius: 6px; }
+.sample-block figcaption, .id-card figcaption, .auto-seal figcaption { font-size: 15px; font-weight: 600; margin-top: 10px; text-align: center; }
+.id-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px 24px; margin-bottom: 44px; }
+.id-card { margin: 0; }
+.id-card svg { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 18px rgba(29, 27, 23, 0.15); }
+.auto-seal { margin: 0; max-width: 300px; }
+.auto-seal svg { display: block; width: 100%; height: auto; }
+.more { max-width: 1100px; margin: 0 auto; padding: 40px clamp(16px, 5vw, 64px) 24px; border-top: 1px solid var(--line); }
+.more h2 { font-size: 28px; margin: 0 0 8px; }
+.more h3 { font-size: 20px; margin: 40px 0 18px; }
+.more .note { margin: 0; color: var(--muted); font-size: 15px; }
+.paper { width: 100%; max-width: 220px; aspect-ratio: 1 / 1.414; margin: 0 auto; background: #fffdf8; border: 1px solid #d9d0bf; border-radius: 4px; padding: 14px; box-shadow: 0 6px 14px rgba(29, 27, 23, 0.12); font-size: 11px; line-height: 1.7; overflow: hidden; color: #1d1b17; }
+.p-school { text-align: center; font-size: 10px; color: #6b645a; }
+.p-title { text-align: center; font-size: 14px; font-weight: 700; border-bottom: 2px solid #1d1b17; padding-bottom: 4px; margin: 2px 0 6px; }
+.p-meta { display: flex; justify-content: space-between; gap: 6px; }
+.p-q { font-weight: 600; margin-top: 6px; }
+.more-row, .frames-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px 24px; align-items: end; margin-top: 24px; }
+.more-item, .pframe { margin: 0; text-align: center; }
+.more-item svg { display: block; width: 100%; max-width: 220px; height: auto; margin: 0 auto; }
+.more-item figcaption, .pframe figcaption { font-size: 15px; font-weight: 600; margin-top: 12px; }
+.frame { width: 200px; height: 150px; margin: 0 auto; }
+.frame-wood { border: 14px solid #8b5a2b; box-shadow: inset 0 0 0 2px #5c3a1a, 0 6px 14px rgba(0, 0, 0, 0.2); }
+.frame-gold { border: 12px solid #c9973f; box-shadow: inset 0 0 0 2px #f3d77a, inset 0 0 0 4px #a6741f, 0 6px 14px rgba(0, 0, 0, 0.2); }
+.frame-black { border: 6px solid #1d1b17; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2); }
+.frame-white { background: #fffdf8; padding: 18px; border: 1px solid #d9d0bf; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12); }
+.photo { width: 100%; height: 100%; background: linear-gradient(135deg, #dce3e8, #8e9aa4); display: grid; place-items: center; color: #1d1b17; font-size: 14px; }
+.contact { background: var(--ink); color: var(--paper); padding: 48px clamp(16px, 5vw, 64px); }
+.contact-inner { max-width: 1100px; margin: 0 auto; }
+.contact h2 { color: var(--paper); }
+.contact p { margin: 0 0 6px; color: #cfc6b4; }
+.contact p strong { color: var(--paper); font-weight: 600; }
+
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 760px) {
+  .top { flex-wrap: wrap; }
+  .brand { order: -1; width: 100%; text-align: center; }
+  .top .auth { flex: 1; text-align: center; }
+  .hero { grid-template-columns: 1fr; padding-top: 40px; gap: 28px; }
+  .stamp { order: -1; width: 170px; height: 170px; font-size: 17px; }
+  .group { grid-template-columns: 1fr; gap: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+[hidden] { display: none !important; }
+.auth-group { display: flex; gap: 10px; margin-left: auto; }
+button.auth { font-family: inherit; background: none; cursor: pointer; }
+.subnav { flex-wrap: wrap; gap: 8px 22px; }
+.dash { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; }
+.card { background: #fffdf8; border: 1px solid var(--line); border-radius: 8px; padding: 18px; margin-top: 16px; }
+.card h3 { margin: 0 0 8px; }
+.card input[type="file"] { max-width: 100%; font: inherit; }
+.stats { display: flex; gap: 24px; flex-wrap: wrap; } .stats b { font-size: 26px; margin-right: 6px; }
+.rows { list-style: none; padding: 0; margin: 0; } .rows li { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); }
+#toggles label { display: block; padding: 6px 0; }
+.shade { position: fixed; inset: 0; background: rgba(29,27,23,.45); z-index: 8; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100%); overflow-y: auto; background: var(--paper); z-index: 9; padding: 24px; box-shadow: -8px 0 30px rgba(0,0,0,.2); }
+.drawer .work-form label { display: grid; gap: 4px; font-weight: 600; }
+.drawer input { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fffdf8; width: 100%; }
+.close { float: right; font-size: 30px; line-height: 1; color: var(--ink); text-decoration: none; }
+.tabs { display: flex; gap: 20px; margin: 8px 0 12px; } .tabs a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 20px; padding-bottom: 4px; } .tabs a[aria-current] { color: var(--ink); border-bottom: 3px solid var(--red); }
+.edit-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 7; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 16px; background: #fffdf8; border-top: 2px solid var(--red); }
+.edit-bar input { flex: 1 1 220px; font: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 6px; }
+body.editing { padding-bottom: 140px; } body.editing main, body.editing footer { cursor: text; } body.editing main text, body.editing main p, body.editing main li, body.editing main h1, body.editing main h2, body.editing main h3 { outline: 1px dashed var(--red); }
+.work-form { grid-template-columns: minmax(0, 1fr); } .work-form input, .work-form textarea { width: 100%; min-width: 0; }
+.sample-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 6px; }
+.sample-row { border-top: 1px solid var(--line); padding: 10px 0; } .sample-row label { display: grid; gap: 6px; font-weight: 600; } .sample-row b { color: var(--teal); font-size: 14px; }
+.perm { display: block; padding: 4px 0; }
+#user-list .btn { margin-bottom: 8px; }
+.service-links { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.service-links:empty { display: none; }
+.service-links a { display: block; padding: 14px 16px; background: #fffdf8; border: 1px solid var(--teal); border-radius: 8px; color: var(--teal); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.service-links a:hover { background: var(--teal); color: #fff; }
+.work-form label { display: grid; gap: 4px; font-weight: 600; }
+.order { border-top: 1px solid var(--line); padding: 10px 0; overflow-wrap: anywhere; } .order p { margin: 4px 0; } .order select { font: inherit; padding: 6px; }
+.order-home { max-width: 1100px; margin: 0 auto; padding: 32px clamp(16px, 5vw, 64px); }
+.kind { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; } .drawer .kind label { display: flex; gap: 8px; align-items: center; } .drawer .kind input { width: auto; }
+.money { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0; } .money input { width: 90px; font: inherit; padding: 6px; }
+.order-pic { display: block; max-width: 220px; max-height: 220px; border-radius: 6px; margin: 6px 0; }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.step { font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: #fffdf8; }
+.step.done { background: var(--teal); border-color: var(--teal); color: #fff; }
+.price { font-weight: 700; color: var(--red); margin: 8px 0 0; }
+.buy { margin-top: 10px; }
+.buy-hint { display: inline-block; margin-top: 10px; color: var(--red); font-weight: 600; }
+.adv-form { margin-top: 8px; }
+
+/* প্রশ্নোত্তর ও শর্ত */
+.faq { max-width: 760px; }
+.faq details { border-top: 1px solid var(--line); padding: 14px 0; }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; font-weight: 600; font-size: 17px; }
+.faq details p, .faq > p { margin: 10px 0 0; color: var(--muted); }
+.faq > p { margin: 0 0 12px; }
+
+/* ===== নতুন ডিজাইন ===== */
+:root { --card: #ffffff; --shadow: 0 10px 28px rgba(28, 26, 22, 0.08); --soft: #fbf7ef; }
+body { background: radial-gradient(1100px 480px at 92% -8%, #efe5cf 0%, rgba(239,229,207,0) 60%), var(--paper); }
+.top { background: rgba(247, 243, 234, 0.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--line); }
+.brand { letter-spacing: 0.2px; }
+.auth { border-radius: 999px; padding: 8px 18px; }
+.auth.primary { box-shadow: 0 6px 16px rgba(184, 64, 42, 0.25); }
+.subnav { background: #fffdf8; border-bottom: 1px solid var(--line); padding: 8px 16px; }
+.subnav a { padding: 6px 12px; border-radius: 999px; }
+.subnav a:hover { background: #f1eadb; color: var(--red); }
+h1 { letter-spacing: -0.3px; }
+.cta a { border-radius: 999px; padding: 12px 22px; }
+.cta a.solid { box-shadow: 0 8px 18px rgba(28, 26, 22, 0.18); }
+.stamp { box-shadow: inset 0 0 0 6px rgba(184, 64, 42, 0.05), 0 10px 24px rgba(184, 64, 42, 0.12); }
+.works h2, .how h2, .more h2, .samples h2, .seals h2, .services h2 { letter-spacing: -0.2px; }
+.shop-tools { margin: 0 0 22px; }
+.shop-tools input { width: 100%; max-width: 420px; font: inherit; font-size: 16px; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.shop-tools input:focus { outline: 2px solid var(--teal); outline-offset: 2px; }
+.works-grid { gap: 26px 22px; }
+.work { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: var(--shadow); transition: transform 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column; }
+.work:hover { transform: translateY(-3px); box-shadow: 0 18px 38px rgba(28, 26, 22, 0.13); }
+.work img { border-radius: 11px; }
+.work h3 { margin: 12px 4px 4px; font-size: 18px; }
+.work p { margin: 0 4px; }
+.work .price { display: inline-block; align-self: flex-start; margin: 10px 4px 0; padding: 4px 12px; border-radius: 999px; background: #fbeee9; color: var(--red); font-size: 16px; font-weight: 700; }
+.work .buy { width: calc(100% - 8px); margin: 12px 4px 0; border-radius: 999px; padding: 11px 18px; }
+.work .ask { display: block; margin: 8px 4px 0; padding: 10px; text-align: center; border: 1px solid var(--teal); color: var(--teal); border-radius: 999px; text-decoration: none; font-weight: 600; font-size: 15px; }
+.work .ask:hover { background: var(--teal); color: #fff; }
+.how { max-width: 1100px; margin: 0 auto; padding: 48px clamp(16px, 5vw, 64px) 8px; }
+.how h2 { margin-bottom: 20px; }
+.steps-how { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; counter-reset: st; }
+.steps-how li { counter-increment: st; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 18px 18px; box-shadow: var(--shadow); }
+.steps-how li::before { content: counter(st); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; margin-bottom: 12px; }
+.steps-how b { display: block; font-size: 17px; margin-bottom: 6px; }
+.steps-how span { display: block; color: var(--muted); font-size: 15px; }
+.faq details { background: transparent; }
+.faq summary::-webkit-details-marker { color: var(--red); }
+.contact { background: #1c1a16; }
+.wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 6; background: #25d366; color: #fff; font-weight: 700; font-size: 15px; padding: 12px 18px; border-radius: 999px; text-decoration: none; box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35); }
+.wa-float:hover { filter: brightness(0.95); }
+body.editing .wa-float { bottom: 150px; }
+@media (max-width: 760px) {
+  .wa-float { padding: 10px 14px; font-size: 14px; }
+  .steps-how { grid-template-columns: 1fr; }
+}
+/* প্রোফাইল */
+#profile label { display: block; font-weight: 600; margin: 8px 0; }
+#profile input[type='text'], #profile input[type='email'], #profile textarea { display: block; width: 100%; max-width: 420px; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fffdf8; margin-top: 4px; }
+#profile input:disabled { opacity: 0.6; }
+.prof-row { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.prof-pic { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); display: block; }
+.prof-logo { max-width: 220px; max-height: 110px; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; background: #fff; display: block; padding: 6px; }
+/* সেবাসমূহ */
+.service-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.service-btn { width: 100%; text-align: left; font: inherit; font-weight: 700; padding: 14px 16px; background: #fff; border: 1px solid var(--teal); color: var(--teal); border-radius: 10px; cursor: pointer; }
+.service-btn:hover { background: var(--teal); color: #fff; }
+.viewer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.viewer-frame { width: 100%; height: 70vh; border: 1px solid var(--line); border-radius: 8px; background: #fff; display: block; }
+@media (max-width: 760px) { .brand { justify-content: center; } }
+#apply label { display: grid; gap: 4px; font-weight: 600; }
+#apply select, #apply textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fffdf8; color: var(--ink); max-width: 100%; }
+#apply textarea { width: 100%; }
+#apply .order select, #apply .order textarea { margin: 6px 0; }
+#apply .note a { color: var(--red); font-weight: 600; }
+#accounts label { display: grid; gap: 4px; font-weight: 600; margin: 8px 0; }
+#accounts input, #accounts select { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fffdf8; color: var(--ink); max-width: 100%; }
+#accounts input[type=month] { max-width: 220px; }
+.acc-sum { display: flex; gap: 12px 24px; flex-wrap: wrap; margin: 14px 0; }
+.acc-sum b { font-size: 20px; margin-left: 4px; }
+.acc-tools { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 10px 0 14px; }
+.acc-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.acc-table th, .acc-table td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top; }
+.acc-table .num { text-align: right; white-space: nowrap; }
+.acc-add { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.acc-add h4 { margin: 0; }
+#accounts textarea { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fffdf8; color: var(--ink); width: 100%; max-width: 100%; }
+.acc-chart svg { display: block; width: 100%; height: auto; }
+.acc-legend { display: flex; gap: 16px; font-size: 14px; color: var(--muted); margin: 4px 0 10px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+.sw-in { background: #1f5c58; }
+.sw-out { background: #b8402a; }
+#print-area { display: none; }
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area { display: block; position: absolute; left: 0; top: 0; width: 100%; }
+}
+
+/* ===== মেরুন থিম ও লাইভ ব্যাকগ্রাউন্ড ===== */
+:root {
+  --paper: #fbf1f1; --ink: #2b1116; --muted: #7b5a60; --line: #e6d0d3;
+  --red: #7d1127; --teal: #8f1d36; --soft: #fbf1f1; --card: #ffffff;
+  --maroon: #800020; --maroon-deep: #4a0a17; --gold: #e8c27a;
+  --shadow: 0 10px 28px rgba(60, 5, 18, 0.14);
+}
+html { background: #3b0610; }
+body { background: #3b0610; color: var(--ink); }
+#live-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+main, footer, .dash { position: relative; z-index: 1; }
+
+/* উপরের বার ও মেনু */
+.top { background: rgba(74, 10, 23, 0.9); border-bottom: 1px solid rgba(232, 194, 122, 0.35); box-shadow: 0 6px 24px rgba(20, 0, 6, 0.35); }
+.brand, .brand-name { color: #fff; }
+.auth { color: #fff; border-color: rgba(255, 255, 255, 0.75); }
+.auth:hover { background: #fff; color: var(--maroon); }
+.auth.primary { background: var(--gold); border-color: var(--gold); color: #4a0a17; box-shadow: 0 6px 16px rgba(232, 194, 122, 0.3); }
+.auth.primary:hover { background: #f3d59a; border-color: #f3d59a; color: #4a0a17; }
+.subnav { background: rgba(58, 7, 18, 0.88); border-bottom: 1px solid rgba(232, 194, 122, 0.25); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.subnav a { color: #f6dfe2; }
+.subnav a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+/* হিরো: লাইভ ব্যাকগ্রাউন্ডের ওপর সরাসরি */
+.hero h1 { color: #fff; text-shadow: 0 2px 18px rgba(20, 0, 6, 0.45); }
+.hero p { color: #f3d9dc; }
+.cta a { color: #fff; border-color: rgba(255, 255, 255, 0.8); }
+.cta a.solid { background: #fff; color: var(--maroon); box-shadow: 0 8px 22px rgba(20, 0, 6, 0.35); }
+.stamp { color: #ffe1c9; border-color: #f0c9a4; box-shadow: inset 0 0 0 6px rgba(255, 225, 201, 0.06), 0 10px 30px rgba(0, 0, 0, 0.3); background: rgba(255, 255, 255, 0.04); }
+
+/* কনটেন্ট প্যানেল */
+.how, .works, .order-home, .more, .dash, .owner {
+  width: calc(100% - 28px); margin: 22px auto; border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(253, 244, 244, 0.95); border-radius: 22px;
+  box-shadow: 0 20px 55px rgba(18, 0, 5, 0.4);
+}
+.how, .works, .order-home, .more, .owner { padding-bottom: 36px; }
+.more { border-top: 1px solid rgba(255, 255, 255, 0.55); }
+.dash { padding: 28px clamp(14px, 3vw, 28px) 40px; }
+.how h2, .works h2, .more h2, .order-home h2, .dash h2, .owner h2, .owner h3, .more h3 { color: #6b0f22; }
+.card { background: #fffafa; border-color: var(--line); box-shadow: 0 6px 18px rgba(60, 5, 18, 0.08); }
+.subnav a[aria-current], .tabs a[aria-current] { border-bottom-color: var(--maroon); }
+
+/* বোতাম */
+.btn { background: linear-gradient(135deg, #8f1030, #650a1e); color: #fff; box-shadow: 0 6px 16px rgba(101, 10, 30, 0.3); }
+.btn:hover { filter: brightness(1.1); }
+.link-btn { color: var(--maroon); }
+.work .buy { background: linear-gradient(135deg, #8f1030, #650a1e); }
+.work .price { background: #f8e3e6; color: var(--maroon); }
+.work .ask, .service-links a, .service-btn { border-color: var(--maroon); color: var(--maroon); }
+.work .ask:hover, .service-links a:hover, .service-btn:hover { background: var(--maroon); color: #fff; }
+.steps-how li::before { background: linear-gradient(135deg, #8f1030, #650a1e); }
+.step.done { background: var(--maroon); border-color: var(--maroon); }
+.shop-tools input:focus { outline-color: var(--maroon); }
+a:focus-visible, button:focus-visible { outline-color: var(--gold); }
+.edit-bar { background: #fff5f5; border-top-color: var(--maroon); }
+body.editing main text, body.editing main p, body.editing main li, body.editing main h1, body.editing main h2, body.editing main h3 { outline-color: var(--gold); }
+
+/* যোগাযোগ ও ফুটার */
+.contact { background: linear-gradient(135deg, rgba(90, 12, 30, 0.96), rgba(52, 6, 17, 0.96)); border-top: 1px solid rgba(232, 194, 122, 0.35); }
+.contact h2 { color: #fff; }
+.contact p { color: #f0d4d7; }
+.contact p strong { color: var(--gold); }
+.contact a { color: var(--gold); }
+footer { background: rgba(36, 4, 11, 0.9); color: #e9c9cd; margin-top: 0; }
+.wa-float { background: linear-gradient(135deg, #a3153a, #650a1e); border: 1px solid var(--gold); box-shadow: 0 10px 26px rgba(40, 0, 10, 0.5); }
+.drawer { background: #fdf4f4; }
+.shade { background: rgba(40, 4, 11, 0.6); }
+
+.ask-row { display: flex; gap: 8px; margin: 8px 4px 0; }
+.ask-row .ask { flex: 1 1 0; margin: 0; font-size: 14px; padding: 10px 6px; }
+.ask-row .buy { flex: 1 1 0; width: auto; margin: 0; font-size: 14px; padding: 10px 6px; border-radius: 999px; }
+.owner { max-width: 1100px; margin: 0 auto; padding: 32px clamp(16px, 5vw, 64px) 36px; }
+.owner-card { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.owner-photo { width: 132px; height: 170px; object-fit: cover; border-radius: 8px; border: 2px solid var(--line); background: #fff; }
+.owner h3 { margin: 0 0 4px; } .owner p { margin: 4px 0; } .owner .owner-biz { font-weight: 700; }
+.co-form { margin: 8px 0 12px; }
+.co-form .co-zone { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; display: grid; gap: 6px; }
+.co-form .co-zone input { width: auto; flex: none; margin: 0; }
+.co-form .co-zone legend { font-weight: 600; padding: 0 6px; }
+.co-form .co-zone label { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.new-order-note { background: #fbeef0; border: 1px solid #c98a97; border-radius: 10px; padding: 8px 12px; font-weight: 700; color: var(--maroon); }
+/* বিল ও কনফার্ম */
+.checkout { border: 2px solid var(--maroon); background: #fff; max-width: 460px; }
+.co-item { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.co-item img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; }
+.co-item .note { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.co-qty { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; font-weight: 600; }
+.co-qty input { width: 64px; text-align: center; font: inherit; font-size: 17px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.qty-btn { width: 40px; height: 40px; font: inherit; font-size: 22px; line-height: 1; border-radius: 50%; border: 1px solid var(--maroon); background: #fff; color: var(--maroon); cursor: pointer; }
+.qty-btn:hover { background: var(--maroon); color: #fff; }
+.co-bill { background: #fbeef0; border-radius: 12px; padding: 8px 14px; margin-bottom: 14px; }
+.co-bill p { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0; }
+.co-bill .co-total { border-top: 1px dashed #c98a97; padding-top: 8px; font-size: 18px; color: var(--maroon); }
+/* ক্যাশ মেমো তৈরি */
+.cm-h { margin: 6px 0 0; }
+.cm-row { border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin: 8px 0; background: #fffafa; display: grid; gap: 8px; }
+.cm-nums { display: grid; grid-template-columns: 0.8fr 1fr 1.2fr; gap: 8px; }
+.cm-nums label, .cm-money { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.cm-row input, .cm-money input { font: inherit; font-size: 16px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; width: 100%; min-width: 0; color: var(--ink); }
+.cm-del { justify-self: start; padding: 2px 0; font-size: 14px; }
+.cm-sum .cm-money { margin: 8px 0; }
+.due-input { font: inherit; font-size: 16px; width: 110px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+/* প্যানেলের ভেতরের লগ ইন/রেজিস্ট্রেশন বোতাম */
+.how .auth, .works .auth, .order-home .auth, .more .auth, .dash .auth { color: var(--maroon); border-color: var(--maroon); background: transparent; }
+.how .auth:hover, .works .auth:hover, .order-home .auth:hover, .more .auth:hover, .dash .auth:hover { background: var(--maroon); color: #fff; }
+.how .auth.primary, .works .auth.primary, .order-home .auth.primary, .more .auth.primary, .dash .auth.primary { background: linear-gradient(135deg, #8f1030, #650a1e); border-color: #650a1e; color: #fff; box-shadow: 0 6px 16px rgba(101, 10, 30, 0.3); }
+@media (max-width: 760px) {
+  .how, .works, .order-home, .more, .dash, .owner { width: calc(100% - 20px); border-radius: 18px; margin: 16px auto; }
+}
+</style>
+</head>
+<body>
+<canvas id="live-bg" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="brand" href="#top" aria-label="হোম পেজ"><img id="logo-img" class="logo-img" alt="সাইটের লোগো" hidden><span id="brand-name" class="brand-name"></span></a>
+  <div class="auth-group">
+    <a class="auth" data-guest href="#login">লগ ইন</a>
+    <a class="auth primary" data-guest href="#register">রেজিস্ট্রেশন</a>
+    <button class="auth" data-user id="logout" type="button" hidden>লগ আউট</button>
+  </div>
+</header>
+<nav class="subnav"><a href="#top">হোম</a><a data-user href="#dashboard" hidden>ড্যাশবোর্ড</a><a href="#services">সেবাসমূহ</a><a data-user id="nav-upload" href="#upload" hidden>প্রোডাক্টসমূহ</a><a id="nav-orders" href="#orders" hidden>অর্ডার ম্যানেজমেন্ট</a><a href="#apply">আবেদন</a><a href="#faq">প্রশ্নোত্তর</a><a id="nav-order" href="#order">অর্ডার করুন</a><a id="nav-acc" href="#accounts" hidden>হিসাব</a><a id="nav-cm" href="#cashmemo" hidden>ক্যাশ মেমো তৈরি</a><a id="nav-profile" href="#profile" hidden>প্রোফাইল</a><a id="nav-settings" href="#settings" hidden>সেটিংস</a></nav>
+
+<main>
+  <section class="hero" id="top">
+    <div>
+      <h1>কম্পিউটার, ডিজাইন, ছাপা, সিল ও অনলাইন আবেদন, সব এক জায়গায়</h1>
+      <p>দরকারি সব সেবা খুঁজে নিন। অ্যাকাউন্ট খুললে সহজে অর্ডার দেওয়া, কাজের অবস্থা দেখা এবং আবেদনের খবর রাখা যাবে।</p>
+      <div class="cta">
+        <a class="solid" href="#works">প্রোডাক্ট দেখুন</a>
+        <a href="tel:+8801810052986">ফোন করুন</a>
+        <a href="#register">অ্যাকাউন্ট খুলুন</a>
+      </div>
+    </div>
+    <div class="stamp" aria-hidden="true"><span id="stamp-name"></span><small>কম্পিউটার, ছাপা, সিল</small></div>
+  </section>
+
+  <section class="how" id="how">
+    <h2>কীভাবে অর্ডার করবেন</h2>
+    <ol class="steps-how">
+      <li><b>প্রোডাক্ট বেছে নিন</b><span>পছন্দের প্রোডাক্টের সাইজ ও মূল্য দেখে নিন।</span></li>
+      <li><b>লগ ইন করুন</b><span>ইন্ডিভিজুয়াল অ্যাকাউন্টে লগ ইন করুন। লগ ইন না থাকলে "অর্ডার করুন" চাপলে লগ ইন পেজে নিয়ে যাবে, লগ ইন করার পর বিল দেখা যাবে।</span></li>
+      <li><b>অর্ডার করুন</b><span>"অর্ডার করুন" বাটনে চাপ দিলে অর্ডার অপশনে বিল তৈরি হবে, "কনফার্ম করুন" চাপলে অর্ডার হয়ে যাবে।</span></li>
+      <li><b>অগ্রিম পেমেন্ট দিন</b><span>বিকাশ, নগদ বা রকেটে ০১৮১০০৫২৯৮৬ নম্বরে টাকা পাঠিয়ে TrxID জমা দিন।</span></li>
+    </ol>
+  </section>
+  <section class='works' id='works'>
+    <h2>আমাদের প্রোডাক্ট</h2>
+    <p class='note'>প্রোডাক্টের ছবি, সাইজ ও মূল্য একনজরে দেখুন।</p>
+    <div class="shop-tools"><input id="p-search" type="search" placeholder="প্রোডাক্ট খুঁজুন" aria-label="প্রোডাক্ট খুঁজুন"></div>
+    <div class='works-grid' id='slots-grid'></div>
+  </section>
+
+
+  <section class="owner" id="owner" hidden>
+    <h2>আমাদের পরিচিতি</h2>
+    <div class="owner-card">
+      <img id="owner-photo" class="owner-photo" alt="মালিকের ছবি" hidden>
+      <div>
+        <h3 id="owner-name"></h3>
+        <p id="owner-biz" class="owner-biz"></p>
+        <p id="owner-bio"></p>
+        <p id="owner-address"></p>
+        <p id="owner-email"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="order-home" id="order">
+    <h2>অর্ডার করুন</h2>
+    <div id="order-guest">
+      <p>অর্ডার করতে রেজিস্ট্রেশন বা লগ ইন করুন।</p>
+      <p class="cta"><a href="#register">রেজিস্ট্রেশন</a> <a href="#login">লগ ইন</a></p>
+    </div>
+    <div class="card checkout" id="checkout" hidden>
+      <h3>আপনার বিল</h3>
+      <div class="co-item"><img id="co-img" alt="" hidden><div><b id="co-name"></b><p class="note" id="co-desc"></p></div></div>
+      <div class="co-qty"><span>পরিমাণ</span><button type="button" class="qty-btn" id="co-minus" aria-label="কমান">−</button><input id="co-qty" type="text" inputmode="numeric" maxlength="4" value="১" aria-label="পরিমাণ"><button type="button" class="qty-btn" id="co-plus" aria-label="বাড়ান">+</button></div>
+      <div class="work-form co-form">
+        <label>আপনার নাম<input id="co-cust" type="text" maxlength="60" autocomplete="name"></label>
+        <label>ডেলিভারির ঠিকানা<textarea id="co-addr" rows="3" maxlength="250" placeholder="বাড়ি/রোড, এলাকা, থানা, জেলা"></textarea></label>
+        <label>হোয়াটসঅ্যাপ নম্বর<input id="co-wa" type="text" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX"></label>
+        <label>অন্য মোবাইল নম্বর (ঐচ্ছিক)<input id="co-alt" type="text" inputmode="numeric" maxlength="14" placeholder="01XXXXXXXXX"></label>
+        <fieldset class="co-zone"><legend>ডেলিভারি এলাকা</legend>
+          <label><input type="radio" name="co-zone" value="in"><span id="co-z-in"></span></label>
+          <label><input type="radio" name="co-zone" value="out"><span id="co-z-out"></span></label>
+        </fieldset>
+      </div>
+      <div class="co-bill">
+        <p><span>একক মূল্য</span><b id="co-unit"></b></p>
+        <p><span>পরিমাণ</span><b id="co-q"></b></p>
+        <p><span>পণ্যের মূল্য</span><b id="co-total"></b></p>
+        <p><span>ডেলিভারি চার্জ</span><b id="co-delivery"></b></p>
+        <p class="co-total"><span>সর্বমোট বিল</span><b id="co-grand"></b></p>
+        <p><span id="co-adv-label">অগ্রিম পেমেন্ট</span><b id="co-adv"></b></p>
+      </div>
+      <p class="note" id="co-msg" role="status"></p>
+      <button class="btn" id="co-confirm" type="button">অর্ডার কনফার্ম করুন</button><button class="link-btn" id="co-cancel" type="button">বাতিল করুন</button>
+    </div>
+    <form class="work-form" id="home-order" novalidate hidden>
+      <label>কী অর্ডার করবেন<input id="h-what" type="text" maxlength="80" placeholder="যেমন: অটো সিল, ব্যানার, টি-শার্ট"></label>
+      <label>পরিমাণ<input id="h-qty" type="text" inputmode="numeric" maxlength="6" value="1"></label>
+      <label>বিস্তারিত<textarea id="h-note" rows="3" maxlength="250" placeholder="সাইজ, রং, লেখা, ঠিকানা"></textarea></label>
+      <label>নমুনা ছবি (থাকলে)<input id="h-file" type="file" accept="image/*"></label>
+      <button class="btn" type="submit">অর্ডার পাঠান</button>
+    </form>
+    <p class="note" id="h-msg" role="status"></p>
+    <p><a id="h-wa" target="_blank" rel="noopener" hidden>হোয়াটসঅ্যাপে অর্ডারটি পাঠান</a></p>
+    <h3 id="my-title" hidden>আমার অর্ডারের অবস্থা</h3>
+    <div id="my-orders"></div>
+  </section>
+
+  <section class="more" id="faq">
+    <h2>প্রশ্নোত্তর</h2>
+    <div class="faq">
+      <details><summary>কীভাবে অর্ডার করব?</summary><p>যে প্রোডাক্ট লাগবে তার নিচে "অর্ডার করুন" বাটনে ক্লিক করুন। অর্ডার অপশনে নিয়ে গিয়ে বিল তৈরি হবে, "কনফার্ম করুন" চাপলে অর্ডার হয়ে যাবে। লগ ইন না থাকলে আগে লগ ইন করতে হবে।</p></details>
+      <details><summary>অর্ডার করতে কি অ্যাকাউন্ট লাগবে?</summary><p>হ্যাঁ। ইন্ডিভিজুয়াল হিসেবে রেজিস্ট্রেশন করে লগ ইন করতে হবে।</p></details>
+      <details><summary>পেমেন্ট কীভাবে করব?</summary><p>অর্ডারের পুরো টাকা অগ্রিম দিতে হবে। বিকাশ, নগদ বা রকেটে ০১৮১০০৫২৯৮৬ নম্বরে সেন্ড মানি করুন, তারপর প্রাপ্ত TrxID অর্ডারের পাশে জমা দিন।</p></details>
+      <details><summary>অর্ডারের অবস্থা কোথায় দেখব?</summary><p>লগ ইন করে "অর্ডার করুন" অংশে "আমার অর্ডারের অবস্থা" থেকে দেখতে পাবেন অর্ডার কোন ধাপে আছে।</p></details>
+    </div>
+  </section>
+  <section class="more" id="terms">
+    <h2>পেমেন্ট ও শর্ত</h2>
+    <div class="faq">
+      <p>অর্ডার করার পর পুরো টাকা অগ্রিম দিতে হবে।</p>
+      <p>দোকান TrxID যাচাই করার পর অর্ডার নিশ্চিত হবে।</p>
+      <p>একটি TrxID একবারই ব্যবহার করা যাবে।</p>
+      <p>বিক্রিত পণ্য ও পরিশোধিত টাকা ফেরতযোগ্য নয়।</p>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <h2>যোগাযোগ</h2>
+      <p><strong>ফোন:</strong> <a href="tel:+8801810052986" style="color:inherit">01810052986</a></p>
+      <p><strong>হোয়াটসঅ্যাপ:</strong> <a href="https://wa.me/8801810052986" target="_blank" rel="noopener" style="color:inherit">01810052986</a></p>
+      <p><strong>বিকাশ, নগদ ও রকেট:</strong> 01810052986</p>
+      <p><strong>ঠিকানা:</strong> এসআর টাওয়ার, হাউস বিল্ডিং, উত্তরা ৭ নং সেক্টর, ঢাকা ১২৩০</p>
+      <p><strong>খোলা থাকার সময়:</strong> সকাল ৯টা থেকে রাত ৯টা পর্যন্ত</p>
+    </div>
+  </section>
+</main>
+
+
+
+
+
+<section id="dashboard" class="dash" hidden>
+  <h2>ড্যাশবোর্ড</h2>
+  <p class="note">স্বাগতম, <strong id="who"></strong></p>
+  <p class="stats"><span><b id="n-works">০</b> আপলোড করা কাজ</span><span><b id="n-cats">০</b> অ্যাড করা সেবা</span></p>
+
+  <div class="card" id="pay-card" hidden>
+    <h3>সেবা চালুর পেমেন্ট</h3>
+    <p id="pay-status" role="status"></p>
+    <button class="btn" id="pay-open" type="button">পেমেন্ট করুন</button>
+    <form class="work-form" id="pay-form" novalidate hidden>
+      <p>বিকাশ, নগদ বা রকেট অ্যাপ থেকে <strong>01810052986</strong> নাম্বারে <strong>৫০ টাকা সেন্ড মানি</strong> করুন। তারপর যে TrxID পাবেন সেটি নিচে লিখে জমা দিন।</p>
+      <p class="note">পিন বা OTP কাউকে দেবেন না, এখানেও লিখবেন না।</p>
+      <input id="pay-trx" type="text" placeholder="TrxID" maxlength="20" autocomplete="off">
+      <button class="btn" type="submit">TrxID জমা দিন</button>
+    </form>
+    <p class="note" id="pay-msg" role="status"></p>
+  </div>
+
+  <div class="card" data-perm="edit">
+    <h3>হোম পেজ সম্পাদনা</h3>
+    <p class="note">চালু করে হোম পেজের যেকোনো লেখায় চাপ দিন, তারপর নতুন লেখা সংরক্ষণ করুন।</p>
+    <button class="btn" id="edit-start" type="button">সম্পাদনা শুরু করুন</button>
+  </div>
+
+  
+
+
+  
+
+
+  <div class="card" data-perm="logo">
+    <h3>লোগো</h3>
+    <input id="logo-file" type="file" accept="image/*">
+    <p><button class="btn" id="logo-save" type="button">লোগো সংরক্ষণ</button></p>
+    <p class="note" id="logo-msg" role="status"></p>
+  </div>
+
+  <div class="card" data-perm="sections">
+    <h3>হোম পেজে কোন অংশ দেখাবে</h3>
+    <div id="toggles"></div>
+  </div>
+</section>
+
+<section id="upload" class="dash" hidden>
+  <h2>প্রোডাক্টসমূহ</h2>
+  <div class="card" data-perm="works">
+    <h3>প্রোডাক্ট আপলোড</h3>
+    <form class="work-form" id="work-form" novalidate>
+      <input id="work-title" type="text" placeholder="নাম" maxlength="60">
+      <textarea id="work-desc" rows="2" placeholder="বিবরণ" maxlength="200"></textarea>
+      <input id="work-size" type="text" placeholder="সাইজ" maxlength="60">
+      <input id="work-price" type="text" inputmode="numeric" maxlength="7" placeholder="মূল্য (টাকা)">
+      <input id="work-file" type="file" accept="image/*">
+      <button class="btn" type="submit">আপলোড করুন</button>
+    </form>
+    <p class="note" id="work-msg" role="status"></p>
+    <ul class="rows" id="work-list"></ul>
+  </div>
+</section>
+<section id="services" class="dash" hidden>
+  <h2>সেবাসমূহ</h2>
+  <p class="note" id="services-empty">এখনো কোনো সেবা যোগ করা হয়নি।</p>
+  <ul class="service-list" id="service-list"></ul>
+  <div class="card" data-perm="cats">
+    <h3>নতুন সেবা আপলোড</h3>
+    <form class="work-form" id="service-form" novalidate>
+      <input id="service-name" type="text" maxlength="60" placeholder="সেবার নাম">
+      <input id="service-file" type="file" accept=".html,.htm,text/html">
+      <button class="btn" type="submit">আপলোড করুন</button>
+    </form>
+    <p class="note" id="service-msg" role="status"></p>
+    <ul class="rows" id="service-admin-list"></ul>
+  </div>
+</section>
+<section id="profile" class="dash" hidden>
+  <h2>প্রোফাইল</h2>
+  <div class="card">
+    <h3>ছবি ও লোগো</h3>
+    <div class="prof-row">
+      <div><img id="p-photo-img" class="prof-pic" alt="প্রোফাইল ছবি" hidden><p class="note" id="p-photo-empty">প্রোফাইল ছবি নেই</p></div>
+      <div id="p-logo-box"><img id="p-logo-img" class="prof-logo" alt="ব্যবসার লোগো" hidden><p class="note" id="p-logo-empty">লোগো নেই</p></div>
+    </div>
+    <label>প্রোফাইল ছবি (মালিকের পাসপোর্ট সাইজ ছবি দিন, ওয়েবসাইটে সবার সামনে দেখানো হবে)<input id="p-photo-file" type="file" accept="image/*"></label>
+    <p><button class="btn" id="p-photo-save" type="button">ছবি পরিবর্তন করুন</button></p>
+    <p class="note" id="p-photo-msg" role="status"></p>
+    <div id="p-logo-tools">
+      <label>ব্যবসার লোগো<input id="p-logo-file" type="file" accept="image/*"></label>
+      <p><button class="btn" id="p-logo-save" type="button">লোগো পরিবর্তন করুন</button></p>
+      <p class="note" id="p-logo-msg" role="status"></p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>আমার তথ্য</h3>
+    <form class="work-form" id="profile-form" novalidate>
+      <label>আপনার নাম<input id="pf-name" type="text" maxlength="60" autocomplete="name"></label>
+      <label id="pf-biz-row">ব্যবসার নাম<input id="pf-biz" type="text" maxlength="80"></label>
+      <label>মোবাইল নম্বর (পরিবর্তন করা যাবে না)<input id="pf-phone" type="text" disabled></label>
+      <label>ইমেইল<input id="pf-email" type="email" maxlength="80" autocomplete="email"></label>
+      <label>ঠিকানা<textarea id="pf-address" rows="2" maxlength="200"></textarea></label>
+      <label>পরিচিতি বা বিবরণ<textarea id="pf-bio" rows="3" maxlength="300"></textarea></label>
+      <button class="btn" type="submit">তথ্য সংরক্ষণ করুন</button>
+      <p class="note" id="pf-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+<section id="apply" class="dash" hidden>
+  <h2>আবেদন</h2>
+  <p class="note" id="apply-guest">কোনো সমস্যা বা আবেদন জানাতে আগে <a href="#login">লগ ইন করুন</a>।</p>
+  <div class="card" id="apply-form-card">
+    <h3>নতুন আবেদন</h3>
+    <form class="work-form" id="apply-form" novalidate>
+      <label>বিষয়<input id="ap-subject" type="text" maxlength="100" placeholder="যেমন: প্রিন্ট নষ্ট হয়েছে"></label>
+      <label>ধরন<select id="ap-kind"><option>সমস্যা</option><option>আবেদন</option><option>অভিযোগ</option><option>অন্যান্য</option></select></label>
+      <label>বিস্তারিত<textarea id="ap-details" rows="4" maxlength="800"></textarea></label>
+      <button class="btn" type="submit">আবেদন পাঠান</button>
+      <p class="note" id="ap-msg" role="status"></p>
+    </form>
+  </div>
+  <div class="card" id="apply-mine-card">
+    <h3>আমার আবেদনসমূহ</h3>
+    <div id="apply-mine"></div>
+  </div>
+  <div class="card" id="apply-admin-card" data-perm="apply">
+    <h3>সব আবেদন</h3>
+    <div id="apply-admin"></div>
+  </div>
+</section>
+<section id="accounts" class="dash" hidden>
+  <h2>হিসাব ও ক্যাশ মেমো</h2>
+  <div class="card" id="acc-admin" data-perm="accounts">
+    <h3>মাসিক লেনদেন</h3>
+    <label>মাস<input id="acc-month" type="month"></label>
+    <div class="acc-sum" id="acc-sum"></div>
+    <div class="acc-chart" id="acc-chart"></div>
+    <div class="acc-legend"><span><i class="sw sw-in"></i>আয়</span><span><i class="sw sw-out"></i>খরচ</span></div>
+    <div class="acc-tools"><button class="btn" id="acc-print" type="button">রিপোর্ট প্রিন্ট করুন</button></div>
+    <div id="acc-tx"></div>
+    <form class="work-form acc-add" id="tx-form" novalidate>
+      <h4>নতুন লেনদেন যোগ করুন</h4>
+      <label>তারিখ<input id="tx-date" type="date"></label>
+      <label>বিবরণ<input id="tx-desc" type="text" maxlength="120"></label>
+      <label>ধরন<select id="tx-type"><option>আয়</option><option>খরচ</option></select></label>
+      <label>পরিমাণ (টাকা)<input id="tx-amount" type="text" inputmode="numeric" maxlength="9"></label>
+      <button class="btn" type="submit">যোগ করুন</button>
+      <p class="note" id="tx-msg" role="status"></p>
+    </form>
+  </div>
+  <div class="card" id="acc-delivery" data-perm="accounts">
+    <h3>অর্ডার ও ডেলিভারি</h3>
+    <div class="acc-sum" id="acc-status"></div>
+    <p class="note" id="acc-delivered-month"></p>
+    <div id="acc-pending"></div>
+  </div>
+  <div class="card">
+    <h3>ক্যাশ মেমো</h3>
+    <p class="note">অর্ডারের মেমো নিজে থেকে তৈরি হয়। ক্রেতা শুধু নিজের মেমো দেখেন।</p>
+    <div id="memo-list"></div>
+  </div>
+</section>
+<section id="cashmemo" class="dash" hidden>
+  <h2>ক্যাশ মেমো তৈরি</h2>
+  <p class="note">হাতে হাতে ক্যাশ মেমো বানান। তারিখ নিজে থেকে বসে, টাকা নিজে থেকে হিসাব হয়। তৈরি মেমো "হিসাব" পেজে জমা থাকবে।</p>
+  <div class="card" data-perm="accounts">
+    <form class="work-form" id="cm-form" novalidate>
+      <label>তারিখ<input id="cm-date" type="date"></label>
+      <label>ক্রেতার নাম (ঐচ্ছিক)<input id="cm-name" type="text" maxlength="60"></label>
+      <label>মোবাইল (ঐচ্ছিক)<input id="cm-phone" type="text" inputmode="tel" maxlength="20"></label>
+      <h4 class="cm-h">বিবরণ ও টাকা</h4>
+      <div id="cm-rows"></div>
+      <p><button type="button" class="link-btn" id="cm-add">+ আরও লাইন যোগ করুন</button></p>
+      <label>আরও লেখা (মেমোর নিচে বসবে)<textarea id="cm-note" rows="2" maxlength="300" placeholder="যেমন: ডেলিভারি ৩ দিন পরে"></textarea></label>
+      <div class="co-bill cm-sum">
+        <p><span>মোট</span><b id="cm-sub">৳ ০</b></p>
+        <label class="cm-money">ছাড় (টাকা)<input id="cm-disc" type="text" inputmode="decimal" maxlength="9" placeholder="০"></label>
+        <p class="co-total"><span>সর্বমোট</span><b id="cm-net">৳ ০</b></p>
+        <label class="cm-money">অগ্রিম জমা (টাকা)<input id="cm-dep" type="text" inputmode="decimal" maxlength="9" placeholder="০"></label>
+        <label class="cm-money">এখন পেইড (টাকা)<input id="cm-paid" type="text" inputmode="decimal" maxlength="9" placeholder="০"></label>
+        <p><button type="button" class="link-btn" id="cm-full">পুরো টাকা পেইড</button></p>
+        <p class="co-total"><span id="cm-due-label">বাকি</span><b id="cm-due">৳ ০</b></p>
+      </div>
+      <button class="btn" type="submit">ক্যাশ মেমো তৈরি করুন</button>
+      <p class="note" id="cm-msg" role="status"></p>
+    </form>
+    <div id="cm-preview"></div>
+  </div>
+</section>
+<section id="orders" class="dash" hidden>
+  <h2>অর্ডার ম্যানেজমেন্ট</h2>
+  <div class="card" data-perm="orders">
+    <h3>অর্ডার ম্যানেজমেন্ট</h3>
+    <p class="note">ইন্ডিভিজুয়াল কাস্টমারদের অর্ডার এখানে জমা হবে।</p>
+    <p class="note" id="order-msg" role="status"></p>
+    <p class="new-order-note" id="new-order-note" role="status" hidden></p>
+    <div id="order-list"></div>
+  </div>
+</section>
+<section id="settings" class="dash" hidden>
+  <h2>সেটিংস</h2>
+  <p class="note">নতুন অ্যাকাউন্ট অনুমোদন দিন, আর কে কোন সেবা ব্যবহার করতে পারবে তা টিক দিন।</p>
+  <div class="card" id="delivery-card">
+    <h3>ডেলিভারি চার্জ (টাকা)</h3>
+    <div class="work-form">
+      <label>ঢাকার ভিতরে<input id="dl-in" type="text" inputmode="numeric" maxlength="5"></label>
+      <label>ঢাকার বাইরে<input id="dl-out" type="text" inputmode="numeric" maxlength="5"></label>
+      <button class="btn" id="dl-save" type="button">চার্জ সংরক্ষণ</button>
+    </div>
+    <p class="note" id="dl-msg" role="status"></p>
+  </div>
+  <div id="user-list"></div>
+</section>
+<footer>© ২০২৬ <span id="footer-name"></span></footer>
+
+
+
+
+
+
+
+
+<a class="wa-float" href="https://wa.me/8801810052986" target="_blank" rel="noopener">হোয়াটসঅ্যাপ</a>
+
+<div id="print-area"></div>
+
+<div class="edit-bar" id="edit-bar" hidden>
+  <input id="edit-input" type="text" aria-label="নতুন লেখা" placeholder="যে লেখা বদলাবেন, তাতে চাপ দিন">
+  <button class="btn" id="edit-save" type="button">সংরক্ষণ</button>
+  <button class="link-btn" id="edit-done" type="button">শেষ</button>
+  <span class="note" id="edit-msg" role="status"></span>
+</div>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="লগ ইন ও রেজিস্ট্রেশন" hidden>
+  <a class="close" href="#top" aria-label="বন্ধ করুন">×</a>
+  <div class="tabs"><a href="#login" id="tab-login">লগ ইন</a><a href="#register" id="tab-register">রেজিস্ট্রেশন</a></div>
+  <p class="note" id="auth-msg" role="status"></p>
+  <form class="work-form" id="login-form" novalidate>
+    <p class="note">যেভাবে রেজিস্ট্রেশন করেছেন, সেভাবেই লগ ইন হবে।</p>
+    <label>মোবাইল নম্বর<input id="l-phone" type="text" inputmode="tel" autocomplete="username"></label>
+    <label>পাসওয়ার্ড<input id="l-pass" type="password" autocomplete="current-password"></label>
+    <button class="btn" type="submit">লগ ইন করুন</button>
+  </form>
+  <form class="work-form" id="register-form" novalidate hidden>
+    <fieldset class="kind"><label><input type="radio" name="r-kind" value="user" checked> ইন্ডিভিজুয়াল রেজিস্ট্রেশন</label><label><input type="radio" name="r-kind" value="biz"> ব্যবসায়িক রেজিস্ট্রেশন</label></fieldset>
+    <label id="r-biz-row" hidden>ব্যবসার নাম<input id="r-biz" type="text" maxlength="80"></label>
+    <label>আপনার নাম<input id="r-name" type="text" maxlength="60" autocomplete="name"></label>
+    <label>মোবাইল নম্বর<input id="r-phone" type="text" inputmode="tel" autocomplete="username"></label>
+    <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)<input id="r-pass" type="password" autocomplete="new-password"></label>
+    <label id="r-otp-row" hidden>ওটিপি কোড (মোবাইলে পাঠানো ৬ সংখ্যা)<input id="r-otp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></label>
+    <div id="recaptcha"></div>
+    <button class="btn" type="submit" id="r-submit">রেজিস্ট্রেশন করুন</button>
+  </form>
+</aside>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+(function () {
+  const MEDALS = [
+    { metal: 'স্বর্ণ', color: '#d4a538', award: 'সেরা শিক্ষার্থী' },
+    { metal: 'রৌপ্য', color: '#b9c0c8', award: 'প্রথম রানার্স আপ' },
+    { metal: 'ব্রোঞ্জ', color: '#b07a48', award: 'উৎসাহ পুরস্কার' }
+  ];
+  const box = document.getElementById('medals');
+  if (!box) return;
+  MEDALS.forEach(function (m) {
+    const fig = document.createElement('figure');
+    fig.className = 'more-item';
+    fig.innerHTML = `<svg viewBox='0 0 200 240' role='img' aria-label='${m.metal} পদক'>` +
+      `<rect x='60' y='0' width='32' height='90' fill='#1f3a5f'/>` +
+      `<rect x='108' y='0' width='32' height='90' fill='#b8402a'/>` +
+      `<circle cx='100' cy='158' r='72' fill='${m.color}' stroke='#5b4a2a' stroke-width='3'/>` +
+      `<circle cx='100' cy='158' r='60' fill='none' stroke='#5b4a2a' stroke-width='2'/>` +
+      `<text x='100' y='152' text-anchor='middle' font-size='17' font-weight='700' fill='#2b2418'>${m.metal} পদক</text>` +
+      `<text x='100' y='176' text-anchor='middle' font-size='12' fill='#2b2418'>${m.award}</text>` +
+      `</svg><figcaption>${m.metal} পদক: ${m.award}</figcaption>`;
+    box.appendChild(fig);
+  });
+})();
+
+(async function () {
+  const $ = function (id) { return document.getElementById(id); };
+  const mem = {};
+  let fire = false, fromRemote = false, fauth = null, otpConf = null, otpPhone = '', otpDone = false;
+  const SHARED = ['uap_users', 'uap_apps', 'uap_gmemos', 'uap_orders', 'uap_services', 'uap_tx'];
+  const FIREBASE_CONFIG = { apiKey: 'AIzaSyA_lD0QrCvtmyVmt1-Cv_shJfSzWqso7AU', authDomain: 'shamim-printers.firebaseapp.com', projectId: 'shamim-printers', storageBucket: 'shamim-printers.firebasestorage.app', messagingSenderId: '226287865502', appId: '1:226287865502:web:a14b3ef2fdb844ee84358f' };
+  const store = {
+    get: function (k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : (k in mem ? mem[k] : d); } catch (e) { return k in mem ? mem[k] : d; } },
+    set: function (k, v) {
+      mem[k] = v;
+      if (fire && !fromRemote && SHARED.indexOf(k) > -1) { try { db.doc('kv/' + k).set({ v: JSON.parse(JSON.stringify(v)) }); } catch (e) {} }
+      try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; }
+    }
+  };
+  const bn = function (n) { return String(n).replace(/\d/g, function (d) { return '০১২৩৪৫৬৭৮৯'[d]; }); };
+  const en = function (t) { return String(t).replace(/[০-৯]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.indexOf(d); }); };
+
+  /* editable text: every static text on the home page */
+  const units = [];
+  [$('brand-name'), document.querySelector('main'), document.querySelector('footer')].forEach(function (root) {
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) {
+      const t = w.currentNode;
+      if (!t.nodeValue.trim() || t.parentElement.closest('#order, #slots-grid, #service-links, #extra-categories, style, button, input, [data-new]')) continue;
+      units.push({ node: t, original: t.nodeValue });
+    }
+  });
+
+  document.querySelectorAll('[data-new] text, [data-new] figcaption').forEach(function (el) { units.push({ node: el.firstChild, original: el.firstChild.nodeValue }); });
+
+  /* every sample figure on the home page can take a photo */
+  const figures = Array.from(document.querySelectorAll('main figure'));
+  const older = figures.filter(function (f) { return !f.closest('[data-new]'); });
+  const samples = older.concat(figures.filter(function (f) { return f.closest('[data-new]'); })).map(function (fig, i) {
+    const cap = fig.querySelector('figcaption');
+    return { id: 's' + i, fig: fig, name: cap && cap.firstChild ? cap.firstChild.textContent.trim() : 'নমুনা ' + (i + 1), isNew: !!fig.closest('[data-new]') };
+  });
+
+  let data = { samples: {}, content: { texts: {}, hidden: [] }, logo: null, name: '', owner: null, delivery: {}, works: {}, cats: {} };
+  let db = null, assets = null, user = store.get('uap_session', null);
+
+  /* content */
+  function applyContent() {
+    units.forEach(function (u, i) {
+      const o = data.content.texts[i];
+      u.node.nodeValue = o && o.o === u.original ? o.v : u.original;
+    });
+    document.querySelectorAll('.contact a').forEach(function (a) {
+      let d = en(a.textContent).replace(/\D/g, '');
+      if (d.length === 11) d = '88' + d;
+      if (d.length === 13) a.href = a.getAttribute('href').indexOf('wa.me') > -1 ? 'https://wa.me/' + d : 'tel:+' + d;
+    });
+    SECTIONS.forEach(function (s) { $(s[0]).hidden = data.content.hidden.indexOf(s[0]) > -1; });
+  }
+  const SECTIONS = [['works', 'আমাদের কাজসমূহ'], ['samples', 'নমুনা কাজ'], ['more', 'আরও সেবা'], ['contact', 'যোগাযোগ']].filter(function (s) { return $(s[0]); });
+
+  const src = function (image) { return !image ? '' : image.indexOf('data:') === 0 ? image : '/_blob/' + image; };
+  const list = function (o) { return Object.keys(o).map(function (k) { return Object.assign({ key: k }, o[k]); }).sort(function (a, b) { return (a.createdAt || a.slot || 0) - (b.createdAt || b.slot || 0); }); };
+
+  function row(ul, label, onDelete) {
+    const li = document.createElement('li'), span = document.createElement('span'), b = document.createElement('button');
+    span.textContent = label; b.type = 'button'; b.className = 'link-btn'; b.textContent = 'মুছুন';
+    b.addEventListener('click', onDelete); li.append(span, b); ul.appendChild(li);
+  }
+
+  function renderAll() {
+    applyContent();
+    renderSamples();
+    const logo = src(data.logo);
+    $('logo-img').hidden = !logo; $('brand-name').hidden = !!logo;
+    if (logo) $('logo-img').src = logo;
+    const nm = data.name || '';
+    $('brand-name').textContent = nm; document.title = nm;
+    $('stamp-name').textContent = nm; $('footer-name').textContent = nm;
+    const ow = data.owner, os = $('owner'); os.hidden = !(ow && (ow.photo || ow.name));
+    if (ow) {
+      const ph = src(ow.photo); $('owner-photo').hidden = !ph; if (ph) $('owner-photo').src = ph;
+      $('owner-name').textContent = ow.name || ''; $('owner-biz').textContent = ow.business || '';
+      $('owner-bio').textContent = ow.bio || ''; $('owner-address').textContent = ow.address ? 'ঠিকানা: ' + ow.address : ''; $('owner-email').textContent = ow.email ? 'ইমেইল: ' + ow.email : '';
+    }
+    [['in', 'dl-in'], ['out', 'dl-out']].forEach(function (z) { const el = $(z[1]); if (el && document.activeElement !== el) el.value = bn(rateOf(z[0])); });
+
+    const works = list(data.works).reverse(), all = list(data.cats), cats = all.filter(function (c) { return !c.url; });
+    const grid = $('slots-grid'); grid.textContent = ''; $('work-list').textContent = '';
+    works.forEach(function (w) {
+      const name = w.title || w.name || 'কাজ';
+      const card = document.createElement('article'); card.className = 'work';
+      if (w.image) { const img = document.createElement('img'); img.src = src(w.image); img.alt = name; card.appendChild(img); }
+      const h = document.createElement('h3'); h.textContent = name; card.appendChild(h);
+      if (w.description) { const p = document.createElement('p'); p.textContent = w.description; card.appendChild(p); }
+      if (w.size) { const sz = document.createElement('p'); sz.textContent = 'সাইজ: ' + w.size; card.appendChild(sz); }
+      const price = Number(w.price) || 0;
+      if (price > 0) {
+        const pr = document.createElement('p'); pr.className = 'price'; pr.textContent = 'মূল্য: ৳' + bn(price); card.appendChild(pr);
+      }
+      const ask = document.createElement('a'); ask.className = 'ask'; ask.target = '_blank'; ask.rel = 'noopener';
+      ask.href = 'https://wa.me/8801810052986?text=' + encodeURIComponent('আমি "' + name + '" সম্পর্কে জানতে চাই।');
+      ask.textContent = 'হোয়াটসঅ্যাপে জিজ্ঞেস করুন';
+      const buyBtn = document.createElement('button'); buyBtn.type = 'button'; buyBtn.className = 'btn buy'; buyBtn.textContent = 'অর্ডার করুন';
+      buyBtn.addEventListener('click', function () { buy(w); });
+      const askRow = document.createElement('div'); askRow.className = 'ask-row'; askRow.append(ask, buyBtn); card.appendChild(askRow);
+      grid.appendChild(card);
+      row($('work-list'), name, function () { save('works', w.key, null, $('work-msg')); });
+    });
+    if (!works.length) grid.textContent = 'এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।';
+
+    const box = $('extra-categories'); if (box) box.textContent = '';
+    cats.forEach(function (c) {
+      if (box) {
+        const g = document.createElement('div'); g.className = 'group';
+        const h = document.createElement('h3'); h.textContent = c.name;
+        const ul = document.createElement('ul');
+        (c.items || []).forEach(function (t) { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+        g.append(h, ul); box.appendChild(g);
+      }
+      
+    });
+    $('n-works').textContent = bn(works.length); $('n-cats').textContent = bn(all.length - cats.length);
+    syncBuy(); applySearch();
+
+    const t = $('toggles'); t.textContent = '';
+    SECTIONS.forEach(function (s) {
+      const l = document.createElement('label'), c = document.createElement('input');
+      c.type = 'checkbox'; c.checked = data.content.hidden.indexOf(s[0]) < 0;
+      c.addEventListener('change', function () {
+        const h = data.content.hidden.filter(function (x) { return x !== s[0]; });
+        if (!c.checked) h.push(s[0]);
+        save('site', 'content', { texts: data.content.texts, hidden: h });
+      });
+      l.append(c, ' ' + s[1]); t.appendChild(l);
+    });
+  }
+
+  function renderSamples() {
+    samples.forEach(function (x) {
+      const image = data.samples[x.id] && data.samples[x.id].image;
+      let img = x.fig.querySelector('img.sample-img');
+      Array.from(x.fig.children).forEach(function (c) { if (c.tagName !== 'FIGCAPTION' && c !== img) c.toggleAttribute('hidden', !!image); });
+      if (image) {
+        if (!img) { img = document.createElement('img'); img.className = 'sample-img'; img.alt = x.name; x.fig.prepend(img); }
+        img.src = src(image);
+      } else if (img) img.remove();
+      const size = x.fig.querySelector('.size');
+      if (size) size.hidden = !!image;
+      x.row.querySelector('b').textContent = image ? 'ছবি দেওয়া আছে' : '';
+      x.row.querySelector('button').hidden = !image;
+    });
+  }
+  samples.forEach(function (x) {
+    const row = document.createElement('div'); row.className = 'sample-row';
+    const label = document.createElement('label'); label.textContent = x.name + ' ';
+    const state = document.createElement('b');
+    const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*';
+    const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'link-btn'; remove.textContent = 'ছবি সরান'; remove.hidden = true;
+    label.append(state, input); row.append(label, remove); $('sample-list').appendChild(row); x.row = row;
+    input.addEventListener('change', async function () {
+      const msg = $('sample-msg'), f = picked(input, msg); if (!f) return;
+      msg.textContent = x.name + ': যোগ হচ্ছে...';
+      try { if (await save('samples', x.id, { id: x.id, image: await putImage(f) }, msg)) msg.textContent = x.name + ': ছবি সংরক্ষিত হয়েছে।'; }
+      catch (e) { msg.textContent = 'ছবিটি যোগ করা যায়নি।'; }
+      input.value = '';
+      x.row.appendChild(msg);
+    });
+    remove.addEventListener('click', function () { save('samples', x.id, null, $('sample-msg')); });
+  });
+
+  /* saving: shared database when the page has one, otherwise this browser */
+  async function save(col, id, value, msg) {
+    const need = col === 'works' ? ['works'] : col === 'categories' ? ['cats'] : col === 'samples' ? ['samples'] : id === 'brand' ? ['logo'] : id === 'delivery' ? ['accounts'] : ['edit', 'sections'];
+    if (!user || !need.some(can)) { if (msg) msg.textContent = 'এই কাজের অনুমতি আপনার নেই।'; return false; }
+    if (col === 'site' && id === 'brand') value = Object.assign({ logo: data.logo || null, name: data.name || '', owner: data.owner || null }, value);
+    try {
+      if (db) {
+        const ref = db.doc(col + '/' + id);
+        if (value === null) await ref.delete(); else await ref.set(value);
+      } else {
+        const next = JSON.parse(JSON.stringify(data));
+        if (col === 'site' && id === 'content') next.content = value;
+        else if (col === 'site' && id === 'delivery') next.delivery = value;
+        else if (col === 'site') { next.logo = value.logo; next.name = value.name || ''; next.owner = value.owner || null; }
+        else { const m = col === 'works' ? next.works : col === 'samples' ? next.samples : next.cats; if (value === null) delete m[id]; else m[id] = value; }
+        if (!store.set('uap_site', next)) throw new Error('full');
+        data = next; renderAll();
+      }
+      if (msg) msg.textContent = 'সংরক্ষিত হয়েছে।';
+      return true;
+    } catch (e) {
+      if (msg) msg.textContent = 'সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন বা ছোট ছবি দিন।';
+      return false;
+    }
+  }
+
+  async function putImage(file) {
+    if (assets) return (await assets.upload(file)).id;
+    return shrink(file);
+  }
+  async function shrink(file) {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.src = url; await img.decode();
+    const k = Math.min(1, 900 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    const out = c.toDataURL('image/webp', 0.8);
+    return out.indexOf('data:image/webp') === 0 ? out : c.toDataURL('image/jpeg', 0.8);
+  }
+  function picked(input, msg) {
+    const f = input.files && input.files[0];
+    if (!f || !f.type.startsWith('image/') || f.size > 2 * 1024 * 1024) { msg.textContent = '২ এমবি-র মধ্যে একটি ছবি বেছে নিন।'; return null; }
+    return f;
+  }
+  const newId = function (p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
+
+  function applySearch() {
+    const q = ($('p-search') ? $('p-search').value : '').trim().toLowerCase();
+    document.querySelectorAll('#slots-grid .work').forEach(function (c) { c.hidden = !!q && c.textContent.toLowerCase().indexOf(q) < 0; });
+  }
+  if ($('p-search')) $('p-search').addEventListener('input', applySearch);
+  $('work-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const msg = $('work-msg'), title = $('work-title').value.trim();
+    if (!title) { msg.textContent = 'প্রোডাক্টের নাম লিখুন।'; return; }
+    const f = picked($('work-file'), msg); if (!f) return;
+    msg.textContent = 'যোগ হচ্ছে...';
+    try {
+      const id = newId('w');
+      if (await save('works', id, { id: id, title: title, description: $('work-desc').value.trim(), size: $('work-size').value.trim(), price: Number(en($('work-price').value)) || 0, image: await putImage(f), createdAt: Date.now() }, msg)) e.target.reset();
+    } catch (err) { msg.textContent = 'ছবিটি যোগ করা যায়নি।'; }
+  });
+  $('logo-save').addEventListener('click', async function () {
+    const msg = $('logo-msg'), f = picked($('logo-file'), msg); if (!f) return;
+    try { await save('site', 'brand', { logo: await putImage(f) }, msg); } catch (e) { msg.textContent = 'লোগো যোগ করা যায়নি।'; }
+  });
+
+  /* services: HTML files uploaded by the admin, saved in this browser and opened inside the page */
+  const servicesList = function () { return store.get('uap_services', []); };
+  function openService(id) {
+    const sv = servicesList().find(function (x) { return x.id === id; }); if (!sv) return;
+    const esc = function (t) { return String(t).replace(/[<>&"]/g, function (c) { return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]; }); };
+    const page = '<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(sv.name) + '</title>' +
+      '<style>html,body{margin:0;height:100%}iframe{display:block;width:100%;height:100%;border:0}</style></head><body>' +
+      '<iframe id="svc" sandbox="allow-scripts allow-forms allow-popups"></iframe>' +
+      '<scr' + 'ipt>document.getElementById("svc").srcdoc=' + JSON.stringify(sv.html).replace(/</g, '\\u003c') + ';</scr' + 'ipt></body></html>';
+    const url = URL.createObjectURL(new Blob([page], { type: 'text/html;charset=utf-8' }));
+    const w = window.open(url, '_blank');
+    if (!w) { $('service-msg').textContent = 'নতুন ট্যাব খুলতে পারেনি। ব্রাউজারে পপ-আপের অনুমতি দিন।'; }
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  function renderServices() {
+    const list = servicesList(), ul = $('service-list'), adm = $('service-admin-list');
+    ul.textContent = ''; adm.textContent = '';
+    list.forEach(function (sv) {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'service-btn'; b.textContent = sv.name;
+      b.addEventListener('click', function () { openService(sv.id); });
+      li.appendChild(b); ul.appendChild(li);
+      const al = document.createElement('li'), span = document.createElement('span'), del = document.createElement('button');
+      span.textContent = sv.name; del.type = 'button'; del.className = 'link-btn'; del.textContent = 'মুছুন';
+      del.addEventListener('click', function () {
+        if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'নিশ্চিত হলে আবার চাপ দিন'; return; }
+        store.set('uap_services', servicesList().filter(function (x) { return x.id !== sv.id; }));
+        renderServices();
+      });
+      al.append(span, del); adm.appendChild(al);
+    });
+    $('services-empty').hidden = list.length > 0;
+    $('n-cats').textContent = bn(list.length);
+  }
+  $('service-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const msg = $('service-msg'), name = $('service-name').value.trim(), f = $('service-file').files[0];
+    if (!can('cats')) { msg.textContent = 'এই কাজের অনুমতি আপনার নেই।'; return; }
+    if (!name) { msg.textContent = 'সেবার নাম লিখুন।'; return; }
+    if (!f || !/\.html?$/i.test(f.name)) { msg.textContent = 'একটি HTML ফাইল বেছে নিন।'; return; }
+    if (f.size > 2 * 1024 * 1024) { msg.textContent = 'ফাইলটি ২ এমবি-র মধ্যে হতে হবে।'; return; }
+    const html = await f.text(), id = newId('s');
+    const list = servicesList(); list.push({ id: id, name: name, html: html, at: Date.now() });
+    if (!store.set('uap_services', list)) { msg.textContent = 'জায়গা নেই, সেবাটি সংরক্ষণ করা যায়নি।'; return; }
+    e.target.reset(); msg.textContent = 'সেবাটি যোগ হয়েছে।'; renderServices();
+  });
+
+  /* আবেদন: সমস্যা বা অনুরোধ জমা দেওয়া ও অবস্থা দেখা */
+  const APP_STATUS = ['নতুন', 'প্রক্রিয়াধীন', 'সমাধান হয়েছে'];
+  const appsList = function () { return store.get('uap_apps', []); };
+  const isAdmin = function () { const a = user && getUsers()[user.phone]; return !!(a && a.admin && a.approved); };
+  function appItem(a, adminView) {
+    const item = document.createElement('div'); item.className = 'order';
+    const h = document.createElement('b'); h.textContent = '#' + bn(a.no) + ' ' + a.subject + ' (' + a.kind + ')';
+    const meta = document.createElement('p'); meta.textContent = (adminView ? a.name + ' | ' + a.phone + ' | ' : '') + when(a.at);
+    const det = document.createElement('p'); det.textContent = a.details;
+    const steps = document.createElement('div'); steps.className = 'steps'; const idx = APP_STATUS.indexOf(a.status);
+    APP_STATUS.forEach(function (t, i) { const sp = document.createElement('span'); sp.className = 'step' + (i <= idx ? ' done' : ''); sp.textContent = t; steps.appendChild(sp); });
+    item.append(h, meta, det, steps);
+    if (a.reply) { const r = document.createElement('p'); r.textContent = 'উত্তর: ' + a.reply; item.appendChild(r); }
+    if (adminView) {
+      const sel = document.createElement('select'); sel.setAttribute('aria-label', 'আবেদনের অবস্থা');
+      APP_STATUS.forEach(function (t) { sel.add(new Option(t, t, false, t === a.status)); });
+      const rep = document.createElement('textarea'); rep.rows = 2; rep.maxLength = 500; rep.placeholder = 'উত্তর লিখুন'; rep.value = a.reply || '';
+      const sv = document.createElement('button'); sv.type = 'button'; sv.className = 'btn'; sv.textContent = 'সংরক্ষণ';
+      sv.addEventListener('click', function () { changeApp(a.no, function (x) { x.status = sel.value; x.reply = rep.value.trim(); }); });
+      item.append(sel, rep, sv);
+    }
+    return item;
+  }
+  function changeApp(no, fn) {
+    if (!isAdmin()) return false;
+    const list = appsList(), x = list.find(function (a) { return a.no === no; }); if (!x) return false;
+    fn(x); const ok = store.set('uap_apps', list); renderApps(); return ok;
+  }
+  function renderApps() {
+    const isUser = !!user, admin = isAdmin(), list = appsList();
+    $('apply-guest').hidden = isUser; $('apply-form-card').hidden = !isUser; $('apply-mine-card').hidden = !isUser;
+    $('apply-admin-card').hidden = !admin;
+    const mine = $('apply-mine'); mine.textContent = '';
+    if (isUser) {
+      const own = list.filter(function (a) { return a.by === user.phone; }).reverse();
+      if (!own.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'এখনো কোনো আবেদন নেই।'; mine.appendChild(p); }
+      own.forEach(function (a) { mine.appendChild(appItem(a, false)); });
+    }
+    const all = $('apply-admin'); all.textContent = '';
+    if (admin) {
+      if (!list.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'এখনো কোনো আবেদন আসেনি।'; all.appendChild(p); }
+      list.slice().reverse().forEach(function (a) { all.appendChild(appItem(a, true)); });
+    }
+  }
+  $('apply-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const msg = $('ap-msg');
+    if (!user) { location.hash = 'login'; return; }
+    const subject = $('ap-subject').value.trim(), details = $('ap-details').value.trim();
+    if (!subject || !details) { msg.textContent = 'বিষয় ও বিস্তারিত লিখুন।'; return; }
+    const acc = getUsers()[user.phone] || {}, list = appsList();
+    const no = list.reduce(function (n, x) { return Math.max(n, x.no); }, 0) + 1;
+    list.push({ no: no, at: Date.now(), by: user.phone, name: acc.name || user.name, phone: user.phone, subject: subject, kind: $('ap-kind').value, details: details, status: APP_STATUS[0], reply: '' });
+    if (!store.set('uap_apps', list)) { msg.textContent = 'সংরক্ষণ করা যায়নি।'; return; }
+    e.target.reset(); msg.textContent = 'আবেদনটি পাঠানো হয়েছে। অবস্থা নিচে দেখতে পাবেন।'; renderApps();
+  });
+
+  /* হিসাব: লেনদেনের হিস্ট্রি, মাসিক রিপোর্ট, ক্যাশ মেমো, প্রিন্ট ও ডাউনলোড */
+  const DOC_CSS = `
+.doc { background:#fff; color:#1c1a16; max-width:190mm; margin:0 auto; padding:10mm; font-size:14px; line-height:1.5; font-family:"Hind Siliguri", system-ui, sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.doc h2 { margin:0; font-size:22px; }
+.doc .doc-sub { margin:4px 0 0; color:#555; font-size:13px; }
+.doc .doc-title { text-align:center; border-top:2px solid #1c1a16; border-bottom:2px solid #1c1a16; padding:6px 0; margin:14px 0 10px; font-size:18px; font-weight:700; }
+.doc table { width:100%; border-collapse:collapse; margin-top:8px; }
+.doc th, .doc td { padding:7px 6px; border-bottom:1px solid #ddd; text-align:left; vertical-align:top; }
+.doc th { font-weight:700; background:#f5f0e6; }
+.doc .num { text-align:right; white-space:nowrap; }
+.doc .meta td { border:0; padding:3px 0; }
+.doc .meta td:nth-child(odd) { white-space:nowrap; width:18%; }
+.doc .total td { font-weight:700; border-bottom:0; }
+.doc .doc-note { margin:12px 0 0; white-space:pre-wrap; font-size:13px; }
+.doc .foot { margin-top:22px; text-align:center; color:#666; font-size:12px; }
+`;
+  const docStyle = document.createElement('style'); docStyle.textContent = DOC_CSS; document.head.appendChild(docStyle);
+  const hx = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  const ymd = function (t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const thisMonth = function () { return ymd(Date.now()).slice(0, 7); };
+  const bnDate = function (s) { const p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  const bnMonth = function (m) { const p = m.split('-'); return new Date(+p[0], +p[1] - 1, 1).toLocaleDateString('bn-BD', { month: 'long', year: 'numeric' }); };
+  const money = function (n) { return '৳ ' + bn(Number(n) || 0); };
+  const memoNo = function (o) { return 'CM-' + String(o.no).padStart(4, '0'); };
+  const txList = function () { return store.get('uap_tx', []); };
+  const paidOf = function (no) { const x = store.get('uap_orders', []).find(function (o) { return o.no === no; }); return x ? Number(x.paid) || 0 : 0; };
+  function addTx(t) { const list = txList(); list.push(Object.assign({ id: newId('t'), at: Date.now() }, t)); return store.set('uap_tx', list); }
+  function recordPayment(no, name, delta) {
+    if (!delta) return;
+    addTx({ date: ymd(Date.now()), desc: 'অর্ডার ' + bn(no) + (name ? ' (' + name + ')' : '') + (delta < 0 ? ' ফেরত' : ' পেমেন্ট'), type: delta > 0 ? 'আয়' : 'খরচ', amount: Math.abs(delta), auto: true, orderNo: no });
+  }
+  function setPaid(no, fn) {
+    const before = paidOf(no), ok = changeOrders(fn);
+    if (ok) { const x = store.get('uap_orders', []).find(function (o) { return o.no === no; }); recordPayment(no, x ? x.name : '', paidOf(no) - before); }
+    return ok;
+  }
+  const monthTx = function (m) { return txList().filter(function (t) { return t.date.slice(0, 7) === m; }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : a.at - b.at; }); };
+  const sumOf = function (list, type) { return list.filter(function (t) { return t.type === type; }).reduce(function (n, t) { return n + (Number(t.amount) || 0); }, 0); };
+  const SHOP_HEAD = function () { return '<h2>' + hx(data.name || 'ব্যবসার নাম') + '</h2><p class="doc-sub">এসআর টাওয়ার, হাউস বিল্ডিং, উত্তরা ৭ নং সেক্টর, ঢাকা ১২৩০ | ফোন: ০১৮১০০৫২৯৮৬</p>'; };
+  function reportHtml(m) {
+    const list = monthTx(m), inc = sumOf(list, 'আয়'), exp = sumOf(list, 'খরচ');
+    const rows = list.map(function (t) { return '<tr><td>' + hx(bnDate(t.date)) + '</td><td>' + hx(t.desc) + '</td><td>' + hx(t.type) + '</td><td class="num">' + hx(money(t.amount)) + '</td></tr>'; }).join('') || '<tr><td colspan="4">এই মাসে কোনো লেনদেন নেই।</td></tr>';
+    return '<div class="doc">' + SHOP_HEAD() + '<div class="doc-title">মাসিক লেনদেনের হিস্ট্রি: ' + hx(bnMonth(m)) + '</div>' +
+      '<table><thead><tr><th>তারিখ</th><th>বিবরণ</th><th>ধরন</th><th class="num">পরিমাণ</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<table class="total"><tr><td>মোট আয়</td><td class="num">' + hx(money(inc)) + '</td></tr><tr><td>মোট খরচ</td><td class="num">' + hx(money(exp)) + '</td></tr><tr><td>নিট</td><td class="num">' + hx(money(inc - exp)) + '</td></tr></table>' +
+      '<p class="foot">তৈরির তারিখ: ' + hx(bnDate(ymd(Date.now()))) + '</p></div>';
+  }
+  function memoHtml(o) {
+    const due = (Number(o.total) || 0) - (Number(o.paid) || 0);
+    return '<div class="doc">' + SHOP_HEAD() + '<div class="doc-title">ক্যাশ মেমো</div>' +
+      '<table class="meta"><tr><td><b>মেমো নং</b></td><td>' + hx(memoNo(o)) + '</td><td><b>তারিখ</b></td><td>' + hx(bnDate(ymd(o.at))) + '</td></tr>' +
+      '<tr><td><b>ক্রেতা</b></td><td>' + hx(o.name) + '</td><td><b>মোবাইল</b></td><td>' + hx(o.phone) + '</td></tr></table>' +
+      '<table><thead><tr><th>বিবরণ</th><th class="num">মূল্য</th></tr></thead><tbody><tr><td>' + hx(o.work) + '</td><td class="num">' + hx(money(o.total)) + '</td></tr></tbody></table>' +
+      '<table class="total"><tr><td>মোট</td><td class="num">' + hx(money(o.total)) + '</td></tr><tr><td>পরিশোধিত</td><td class="num">' + hx(money(o.paid)) + '</td></tr><tr><td>বাকি</td><td class="num">' + hx(money(due)) + '</td></tr></table>' +
+      '<p class="foot">ধন্যবাদ। এটি কম্পিউটারে তৈরি ক্যাশ মেমো।</p></div>';
+  }
+  function standalone(title, body) {
+    return '<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + hx(title) + '</title><style>' + DOC_CSS + '@page { size: A4; margin: 12mm; } @media print { .noprint { display: none; } }</style></head><body>' +
+      '<div class="noprint" style="text-align:center;margin:12px"><button onclick="window.print()">প্রিন্ট করুন</button></div>' + body + '</body></html>';
+  }
+  function printHtml(html) {
+    const area = $('print-area'); area.innerHTML = html; window.print();
+    setTimeout(function () { area.innerHTML = ''; }, 3000);
+  }
+  function downloadFile(name, type, content) {
+    const url = URL.createObjectURL(new Blob([content], { type: type }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  }
+  function renderMonth() {
+    if (!$('acc-month').value) $('acc-month').value = thisMonth();
+    const m = $('acc-month').value, list = monthTx(m), inc = sumOf(list, 'আয়'), exp = sumOf(list, 'খরচ');
+    renderChart(m);
+    const sum = $('acc-sum'); sum.textContent = '';
+    [['মোট আয়', inc], ['মোট খরচ', exp], ['নিট', inc - exp]].forEach(function (x) {
+      const s = document.createElement('span'), b = document.createElement('b'); b.textContent = money(x[1]); s.append(x[0] + ': ', b); sum.appendChild(s);
+    });
+    const box = $('acc-tx'); box.textContent = '';
+    if (!list.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'এই মাসে কোনো লেনদেন নেই।'; box.appendChild(p); return; }
+    const table = document.createElement('table'); table.className = 'acc-table';
+    const hr = table.createTHead().insertRow();
+    ['তারিখ', 'বিবরণ', 'ধরন', 'পরিমাণ', ''].forEach(function (t, i) { const th = document.createElement('th'); th.textContent = t; if (i === 3) th.className = 'num'; hr.appendChild(th); });
+    const body = table.createTBody();
+    list.forEach(function (t) {
+      const r = body.insertRow();
+      [bnDate(t.date), t.desc, t.type].forEach(function (v) { r.insertCell().textContent = v; });
+      const amt = r.insertCell(); amt.className = 'num'; amt.textContent = money(t.amount);
+      const act = r.insertCell();
+      if (!t.auto) {
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'link-btn'; del.textContent = 'মুছুন';
+        del.addEventListener('click', function () {
+          if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'নিশ্চিত হলে আবার চাপ দিন'; return; }
+          store.set('uap_tx', txList().filter(function (x) { return x.id !== t.id; })); renderAccounts();
+        });
+        act.appendChild(del);
+      }
+    });
+    box.appendChild(table);
+  }
+  const gmList = function () { return store.get('uap_gmemos', []); };
+  const num = function (v) { return Number(en(v == null ? '' : v).replace(/[^\d.]/g, '')) || 0; };
+  const gmDate = function (g) { return g.date || ymd(g.at); };
+  const gmNet = function (g) { return g.net != null ? g.net : g.total; };
+  const gmDue = function (g) { return g.received != null ? Math.max(0, gmNet(g) - g.received) : 0; };
+  function genMemoHtml(g) {
+    const qc = g.items.some(function (i) { return i.qty != null; });
+    const rows = g.items.map(function (i, n) {
+      return '<tr><td>' + hx(bn(n + 1)) + '</td><td>' + hx(i.desc) + '</td>' + (qc ? '<td class="num">' + (i.qty != null ? hx(bn(i.qty)) : '') + '</td><td class="num">' + (i.rate ? hx(money(i.rate)) : '') + '</td>' : '') + '<td class="num">' + hx(money(i.amount)) + '</td></tr>';
+    }).join('');
+    const net = gmNet(g), due = gmDue(g), tot = [];
+    if ((g.disc || 0) > 0) tot.push('<tr><td>মোট</td><td class="num">' + hx(money(g.sub)) + '</td></tr><tr><td>ছাড়</td><td class="num">' + hx(money(g.disc)) + '</td></tr>');
+    tot.push('<tr><td>সর্বমোট</td><td class="num">' + hx(money(net)) + '</td></tr>');
+    if (g.received != null) {
+      if ((g.deposit || 0) > 0) tot.push('<tr><td>অগ্রিম জমা</td><td class="num">' + hx(money(g.deposit)) + '</td></tr>');
+      if ((g.paid || 0) > 0) tot.push('<tr><td>পেইড</td><td class="num">' + hx(money(g.paid)) + '</td></tr>');
+      tot.push(due > 0 ? '<tr><td>বাকি</td><td class="num">' + hx(money(due)) + '</td></tr>' : '<tr><td>অবস্থা</td><td class="num">পরিশোধিত</td></tr>');
+    }
+    return '<div class="doc">' + SHOP_HEAD() + '<div class="doc-title">ক্যাশ মেমো</div>' +
+      '<table class="meta"><tr><td><b>মেমো নং</b></td><td>' + hx(g.no) + '</td><td><b>তারিখ</b></td><td>' + hx(bnDate(gmDate(g))) + '</td></tr>' +
+      '<tr><td><b>ক্রেতা</b></td><td>' + hx(g.name || 'ক্রেতা') + '</td><td><b>মোবাইল</b></td><td>' + hx(g.phone || '') + '</td></tr></table>' +
+      '<table><thead><tr><th>#</th><th>বিবরণ</th>' + (qc ? '<th class="num">পরিমাণ</th><th class="num">দর</th>' : '') + '<th class="num">টাকা</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<table class="total">' + tot.join('') + '</table>' +
+      (g.note ? '<p class="doc-note">' + hx(g.note) + '</p>' : '') +
+      '<p class="foot">ধন্যবাদ। এটি কম্পিউটারে তৈরি ক্যাশ মেমো।</p></div>';
+  }
+  function previewGen(g) {
+    const box = $('cm-preview'); box.innerHTML = genMemoHtml(g);
+    const bar = document.createElement('p'); bar.className = 'acc-tools';
+    const pr = document.createElement('button'); pr.type = 'button'; pr.className = 'btn'; pr.textContent = 'প্রিন্ট করুন';
+    pr.addEventListener('click', function () { printHtml(genMemoHtml(g)); });
+    const dl = document.createElement('button'); dl.type = 'button'; dl.className = 'link-btn'; dl.textContent = 'ডাউনলোড (HTML)';
+    dl.addEventListener('click', function () { downloadFile(g.no + '.html', 'text/html;charset=utf-8', standalone(g.no, genMemoHtml(g))); });
+    bar.append(pr, dl); box.appendChild(bar);
+  }
+
+  /* ক্যাশ মেমো তৈরি: তারিখ ও টাকা নিজে থেকে বসে, পেইড/বাকি/অগ্রিম জমা থাকে */
+  let cmReady = false;
+  function cmAddRow() {
+    const row = document.createElement('div'); row.className = 'cm-row';
+    row.innerHTML = '<input class="cm-desc" type="text" maxlength="120" placeholder="বিবরণ, যেমন: অটো সিল" aria-label="বিবরণ">' +
+      '<div class="cm-nums"><label>পরিমাণ<input class="cm-qty" type="text" inputmode="decimal" maxlength="6" value="১"></label>' +
+      '<label>দর (টাকা)<input class="cm-rate" type="text" inputmode="decimal" maxlength="9" placeholder="০"></label>' +
+      '<label>টাকা<input class="cm-amt" type="text" inputmode="decimal" maxlength="10" placeholder="০"></label></div>' +
+      '<button type="button" class="link-btn cm-del">লাইনটি মুছুন</button>';
+    $('cm-rows').appendChild(row); return row;
+  }
+  function cmCalc() {
+    let sub = 0;
+    document.querySelectorAll('#cm-rows .cm-row').forEach(function (r) {
+      const q = r.querySelector('.cm-qty'), rt = r.querySelector('.cm-rate'), am = r.querySelector('.cm-amt');
+      if (!r.dataset.manual && num(rt.value) > 0) am.value = bn(Math.round((q.value.trim() === '' ? 1 : num(q.value)) * num(rt.value) * 100) / 100);
+      sub += num(am.value);
+    });
+    const disc = Math.min(num($('cm-disc').value), sub), net = sub - disc, dep = num($('cm-dep').value), paid = num($('cm-paid').value);
+    const due = Math.max(0, net - dep - paid), over = dep + paid > net;
+    $('cm-sub').textContent = money(sub); $('cm-net').textContent = money(net); $('cm-due').textContent = money(due);
+    $('cm-due-label').textContent = over ? 'জমা/পেইড সর্বমোটের চেয়ে বেশি' : (net > 0 && due === 0 ? 'পরিশোধিত' : 'বাকি');
+    return { sub: sub, disc: disc, net: net, dep: dep, paid: paid, due: due, over: over };
+  }
+  function cmReset() {
+    $('cm-rows').textContent = ''; cmAddRow();
+    $('cm-date').value = ymd(Date.now());
+    ['cm-name', 'cm-phone', 'cm-note', 'cm-disc', 'cm-dep', 'cm-paid'].forEach(function (id) { $(id).value = ''; });
+    cmCalc();
+  }
+  $('cm-rows').addEventListener('input', function (e) {
+    const row = e.target.closest('.cm-row'); if (!row) return;
+    if (e.target.classList.contains('cm-amt')) row.dataset.manual = '1';
+    else if (e.target.classList.contains('cm-qty') || e.target.classList.contains('cm-rate')) delete row.dataset.manual;
+    cmCalc();
+  });
+  $('cm-rows').addEventListener('click', function (e) {
+    if (!e.target.classList.contains('cm-del')) return;
+    const rows = document.querySelectorAll('#cm-rows .cm-row');
+    if (rows.length > 1) e.target.closest('.cm-row').remove(); else { $('cm-rows').textContent = ''; cmAddRow(); }
+    cmCalc();
+  });
+  $('cm-add').addEventListener('click', function () { cmAddRow().querySelector('.cm-desc').focus(); });
+  ['cm-disc', 'cm-dep', 'cm-paid'].forEach(function (id) { $(id).addEventListener('input', cmCalc); });
+  $('cm-full').addEventListener('click', function () { const c = cmCalc(); $('cm-paid').value = c.net - c.dep > 0 ? bn(c.net - c.dep) : ''; cmCalc(); });
+  $('cm-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const msg = $('cm-msg'); if (!isAdmin()) return;
+    const c = cmCalc(), date = $('cm-date').value || ymd(Date.now());
+    const items = Array.from(document.querySelectorAll('#cm-rows .cm-row')).map(function (r) {
+      const desc = r.querySelector('.cm-desc').value.trim(), amount = num(r.querySelector('.cm-amt').value), rate = num(r.querySelector('.cm-rate').value), qraw = r.querySelector('.cm-qty').value;
+      return { desc: desc, qty: qraw.trim() === '' ? 1 : num(qraw), rate: rate, amount: amount };
+    }).filter(function (i) { return i.desc || i.amount > 0; }).map(function (i) { if (!i.desc) i.desc = 'আইটেম'; return i; });
+    if (!items.length) { msg.textContent = 'অন্তত একটি লাইনে বিবরণ বা টাকা লিখুন।'; return; }
+    if (!(c.net > 0)) { msg.textContent = 'সর্বমোট টাকা ০ হলে মেমো হবে না।'; return; }
+    if (c.over) { msg.textContent = 'অগ্রিম জমা ও পেইড মিলিয়ে সর্বমোটের চেয়ে বেশি হয়েছে।'; return; }
+    const list = gmList(), seq = list.reduce(function (n, g) { return Math.max(n, g.seq); }, 0) + 1;
+    const received = c.dep + c.paid;
+    const g = { id: newId('g'), seq: seq, no: 'CMG-' + String(seq).padStart(4, '0'), at: date === ymd(Date.now()) ? Date.now() : new Date(date + 'T12:00:00').getTime(), date: date,
+      name: $('cm-name').value.trim(), phone: $('cm-phone').value.trim(), note: $('cm-note').value.trim(), items: items,
+      sub: c.sub, disc: c.disc, net: c.net, total: c.net, deposit: c.dep, paid: c.paid, received: received };
+    list.push(g);
+    if (!store.set('uap_gmemos', list)) { msg.textContent = 'সংরক্ষণ করা যায়নি।'; return; }
+    if (received > 0) addTx({ date: date, desc: 'ক্যাশ মেমো ' + g.no + (g.name ? ' (' + g.name + ')' : ''), type: 'আয়', amount: received, auto: true, memoNo: g.no });
+    cmReset(); msg.textContent = g.no + ' তৈরি হয়েছে।' + (gmDue(g) > 0 ? ' বাকি ' + money(gmDue(g)) + ' হিসাব পেজ থেকে জমা নিতে পারবেন।' : '');
+    previewGen(g); renderAccounts();
+  });
+  function renderChart(m) {
+    const box = $('acc-chart'); box.textContent = '';
+    const p = m.split('-').map(Number), months = [];
+    for (let i = 11; i >= 0; i--) { const d = new Date(p[0], p[1] - 1 - i, 1); months.push({ k: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), label: d.toLocaleDateString('bn-BD', { month: 'short' }) }); }
+    const all = txList();
+    const data = months.map(function (mo) {
+      const l = all.filter(function (t) { return t.date.slice(0, 7) === mo.k; });
+      return { label: mo.label, inc: sumOf(l, 'আয়'), exp: sumOf(l, 'খরচ') };
+    });
+    const max = Math.max(1, Math.max.apply(null, data.map(function (d) { return Math.max(d.inc, d.exp); })));
+    const W = 640, H = 260, L = 52, B = 34, T = 10, gw = (W - L - 8) / data.length, bw = Math.max(5, gw * 0.32), ph = H - T - B;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'মাসিক আয় ও খরচের চার্ট');
+    const add = function (tag, attrs, text) {
+      const n = document.createElementNS(NS, tag);
+      Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+      if (text != null) n.textContent = text;
+      svg.appendChild(n);
+    };
+    for (let i = 0; i <= 4; i++) {
+      const yy = T + ph * (1 - i / 4);
+      add('line', { x1: L, x2: W - 6, y1: yy, y2: yy, stroke: '#e4dccb', 'stroke-width': 1 });
+      add('text', { x: L - 6, y: yy + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#6e675c' }, bn(Math.round(max * i / 4)));
+    }
+    data.forEach(function (d, i) {
+      const x0 = L + i * gw + (gw - bw * 2 - 3) / 2, hi = ph * d.inc / max, he = ph * d.exp / max;
+      add('rect', { x: x0, y: T + ph - hi, width: bw, height: hi, rx: 2, fill: '#1f5c58' });
+      add('rect', { x: x0 + bw + 3, y: T + ph - he, width: bw, height: he, rx: 2, fill: '#b8402a' });
+      add('text', { x: L + i * gw + gw / 2, y: H - 12, 'text-anchor': 'middle', 'font-size': 11, fill: '#6e675c' }, d.label);
+    });
+    box.appendChild(svg);
+  }
+  function renderDelivery() {
+    const list = store.get('uap_orders', []), m = $('acc-month').value || thisMonth();
+    const st = $('acc-status'); st.textContent = '';
+    STATUS.forEach(function (t) {
+      const sp = document.createElement('span'), b = document.createElement('b');
+      b.textContent = bn(list.filter(function (o) { return o.status === t; }).length); sp.append(t + ': ', b); st.appendChild(sp);
+    });
+    const delivered = list.filter(function (o) { return o.delivered && ymd(o.delivered).slice(0, 7) === m; }).length;
+    $('acc-delivered-month').textContent = bnMonth(m) + ' মাসে ডেলিভারি হয়েছে: ' + bn(delivered) + 'টি';
+    const pend = list.filter(function (o) { return o.status !== STATUS[3]; }).sort(function (a, b) { return (a.date || '9999') < (b.date || '9999') ? -1 : 1; });
+    const box = $('acc-pending'); box.textContent = '';
+    if (!pend.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'সব অর্ডার ডেলিভারি হয়েছে।'; box.appendChild(p); return; }
+    pend.forEach(function (o) {
+      const item = document.createElement('div'); item.className = 'order';
+      const h = document.createElement('b'); h.textContent = 'অর্ডার ' + bn(o.no) + ': ' + o.name + (o.phone ? ' (' + o.phone + ')' : '');
+      const w = document.createElement('p'); w.textContent = o.work;
+      const d = document.createElement('p'); d.textContent = 'অবস্থা: ' + o.status + ' | ডেলিভারির তারিখ: ' + (o.date ? bnDate(o.date) : 'ঠিক হয়নি');
+      item.append(h, w, d); box.appendChild(item);
+    });
+  }
+  function renderMemos(admin) {
+    const box = $('memo-list'); box.textContent = '';
+    const items = [];
+    store.get('uap_orders', []).forEach(function (o) {
+      if ((admin || o.by === user.phone) && (Number(o.total) || 0) > 0) items.push({
+        at: o.at, title: memoNo(o) + ' | ' + o.work,
+        sub: bnDate(ymd(o.at)) + ' | মোট ' + money(o.total) + ' | বাকি ' + money((Number(o.total) || 0) - (Number(o.paid) || 0)),
+        html: function () { return memoHtml(o); }, file: memoNo(o)
+      });
+    });
+    if (admin) gmList().forEach(function (g) {
+      items.push({ at: g.at, title: g.no + (g.name ? ' | ' + g.name : ''), sub: bnDate(gmDate(g)) + ' | মোট ' + money(gmNet(g)) + (g.received != null ? ' | পেইড ' + money(g.received) + ' | বাকি ' + money(gmDue(g)) : ''), html: function () { return genMemoHtml(g); }, file: g.no, gen: g });
+    });
+    items.sort(function (x, y) { return y.at - x.at; });
+    if (!items.length) { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'এখনো কোনো ক্যাশ মেমো নেই।'; box.appendChild(p); return; }
+    items.forEach(function (it) {
+      const item = document.createElement('div'); item.className = 'order';
+      const h = document.createElement('b'); h.textContent = it.title;
+      const p = document.createElement('p'); p.textContent = it.sub;
+      const pr = document.createElement('button'); pr.type = 'button'; pr.className = 'btn'; pr.textContent = 'প্রিন্ট করুন';
+      pr.addEventListener('click', function () { printHtml(it.html()); });
+      const dl = document.createElement('button'); dl.type = 'button'; dl.className = 'link-btn'; dl.textContent = 'ডাউনলোড (HTML)';
+      dl.addEventListener('click', function () { downloadFile(it.file + '.html', 'text/html;charset=utf-8', standalone(it.file, it.html())); });
+      item.append(h, p, pr, dl);
+      if (it.gen && gmDue(it.gen) > 0) {
+        const wrap = document.createElement('p'); wrap.className = 'acc-tools';
+        const inp = document.createElement('input'); inp.type = 'text'; inp.inputMode = 'decimal'; inp.maxLength = 9; inp.value = bn(gmDue(it.gen)); inp.setAttribute('aria-label', 'বাকি জমার টাকা'); inp.className = 'due-input';
+        const pay = document.createElement('button'); pay.type = 'button'; pay.className = 'btn'; pay.textContent = 'বাকি জমা নিন';
+        const pm = document.createElement('span'); pm.className = 'note'; pm.setAttribute('role', 'status');
+        pay.addEventListener('click', function () {
+          const g0 = it.gen, amt = num(inp.value), due = gmDue(g0);
+          if (!(amt > 0) || amt > due) { pm.textContent = 'বাকির (' + money(due) + ') মধ্যে সঠিক টাকা লিখুন।'; return; }
+          const all = gmList(), g = all.find(function (x) { return x.id === g0.id; }); if (!g) return;
+          g.paid = (g.paid || 0) + amt; g.received = (g.received || 0) + amt;
+          if (!store.set('uap_gmemos', all)) { pm.textContent = 'সংরক্ষণ করা যায়নি।'; return; }
+          addTx({ date: ymd(Date.now()), desc: 'ক্যাশ মেমো ' + g.no + ' বাকি জমা' + (g.name ? ' (' + g.name + ')' : ''), type: 'আয়', amount: amt, auto: true, memoNo: g.no });
+          renderAccounts();
+        });
+        wrap.append(inp, pay, pm); item.appendChild(wrap);
+      }
+      if (it.gen) {
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'link-btn'; del.textContent = 'মুছুন';
+        del.addEventListener('click', function () {
+          if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'নিশ্চিত হলে আবার চাপ দিন'; return; }
+          store.set('uap_gmemos', gmList().filter(function (g) { return g.id !== it.gen.id; }));
+          store.set('uap_tx', txList().filter(function (t) { return t.memoNo !== it.gen.no; }));
+          renderAccounts();
+        });
+        item.appendChild(del);
+      }
+      box.appendChild(item);
+    });
+  }
+  function renderAccounts() {
+    const admin = isAdmin();
+    $('acc-admin').hidden = !admin; $('acc-delivery').hidden = !admin;
+    if (admin) { renderMonth(); renderDelivery(); }
+    renderMemos(admin);
+  }
+  $('acc-month').addEventListener('change', renderMonth);
+  $('acc-print').addEventListener('click', function () { printHtml(reportHtml($('acc-month').value || thisMonth())); });
+  $('tx-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const msg = $('tx-msg');
+    if (!isAdmin()) return;
+    const date = $('tx-date').value, desc = $('tx-desc').value.trim(), amount = Number(en($('tx-amount').value));
+    if (!date || !desc || !(amount > 0)) { msg.textContent = 'তারিখ, বিবরণ ও সঠিক পরিমাণ লিখুন।'; return; }
+    if (!addTx({ date: date, desc: desc, type: $('tx-type').value, amount: amount, auto: false })) { msg.textContent = 'সংরক্ষণ করা যায়নি।'; return; }
+    e.target.reset(); msg.textContent = 'লেনদেন যোগ হয়েছে।'; $('acc-month').value = date.slice(0, 7); renderAccounts();
+  });
+
+  /* editing text on the home page */
+  let current = -1;
+  function editing(on) {
+    document.body.classList.toggle('editing', on); $('edit-bar').hidden = !on;
+    current = -1; $('edit-input').value = ''; $('edit-msg').textContent = '';
+  }
+  $('edit-start').addEventListener('click', function () { location.hash = 'top'; editing(true); });
+  $('edit-done').addEventListener('click', function () { editing(false); location.hash = 'dashboard'; });
+  document.addEventListener('click', function (e) {
+    if (!document.body.classList.contains('editing') || !e.target.closest('main, footer, .brand')) return;
+    e.preventDefault();
+    let i = units.findIndex(function (u) { return u.node.parentElement === e.target; });
+    if (i < 0) i = units.findIndex(function (u) { return e.target.contains(u.node); });
+    if (i < 0) return;
+    current = i; $('edit-input').value = units[i].node.nodeValue.trim(); $('edit-msg').textContent = ''; $('edit-input').focus();
+  }, true);
+  $('edit-save').addEventListener('click', function () {
+    const v = $('edit-input').value.trim();
+    if (current < 0 || !v) { $('edit-msg').textContent = 'আগে একটি লেখায় চাপ দিন।'; return; }
+    const texts = Object.assign({}, data.content.texts), o = units[current].original;
+    texts[current] = { o: o, v: (/^\s/.test(o) ? ' ' : '') + v + (/\s$/.test(o) ? ' ' : '') };
+    save('site', 'content', { texts: texts, hidden: data.content.hidden }, $('edit-msg'));
+  });
+
+  /* orders hold customers' details, so they never go to the shared database */
+  const STATUS = ['কনফার্ম হয়েছে', 'প্রসেসিং', 'ডেলিভারি চলছে', 'ডেলিভারি হয়েছে'];
+  /* আগের নামের অর্ডারগুলো নতুন নামে নেওয়া হচ্ছে */
+  (function () {
+    const old = { 'নতুন': STATUS[0], 'কাজ চলছে': STATUS[1], 'সম্পন্ন': STATUS[2] }, all = store.get('uap_orders', []); let ch = false;
+    all.forEach(function (o) { if (old[o.status]) { o.status = old[o.status]; ch = true; } });
+    if (ch) store.set('uap_orders', all);
+  })();
+  const DELIVERY = { in: 60, out: 120 };   /* শুরুর রেট; অ্যাডমিন ড্যাশবোর্ডের সেটিংস থেকে বদলাতে পারেন */
+  const rateOf = function (z) { const d = data.delivery || {}; return d[z] !== undefined && d[z] !== '' && Number(d[z]) >= 0 ? Number(d[z]) : DELIVERY[z]; };
+  const ZONES = { in: 'ঢাকার ভিতরে', out: 'ঢাকার বাইরে' };
+  const ADVANCE = 100, PAY_NO = '01810052986';   /* অগ্রিম শতাংশ, এখানে বদলালেই হবে */
+  const advanceOf = function (o) { return Math.ceil((Number(o.total) || 0) * ADVANCE / 100); };
+  function syncBuy() {
+    const me = user && getUsers()[user.phone], biz = !!(me && me.type !== 'user');
+    document.querySelectorAll('.buy').forEach(function (b) { b.hidden = biz; });
+  }
+  function placeOrder(w, qty, info) {
+    qty = Math.max(1, Math.floor(Number(qty)) || 1);
+    const u = user && getUsers()[user.phone];
+    if (!u || u.type !== 'user') return false;
+    const orders = store.get('uap_orders', []);
+    const no = orders.reduce(function (n, x) { return Math.max(n, x.no); }, 0) + 1;
+    const goods = (Number(w.price) || 0) * qty, delivery = rateOf(info.zone), work = (w.title || w.name || 'কাজ') + ' × ' + bn(qty);
+    orders.push({ no: no, at: Date.now(), image: '', by: user.phone, name: info.name, phone: user.phone, wa: info.wa, alt: info.alt, addr: info.addr, zone: ZONES[info.zone], goods: goods, delivery: delivery, work: work, total: goods + delivery, paid: 0, date: '', status: STATUS[0] });
+    if (!store.set('uap_orders', orders)) { $('h-msg').textContent = 'অর্ডার সংরক্ষণ করা যায়নি।'; return false; }
+    $('h-msg').textContent = 'অর্ডার কনফার্ম হয়েছে এবং অ্যাডমিনের অর্ডার তালিকায় যুক্ত হয়েছে। নিচে অগ্রিম পেমেন্ট করুন।';
+    $('h-wa').href = 'https://wa.me/8801810052986?text=' + encodeURIComponent('অর্ডার ' + bn(no) + ': ' + work + '\nনাম: ' + info.name + '\nঠিকানা: ' + info.addr + ' (' + ZONES[info.zone] + ')\nহোয়াটসঅ্যাপ: ' + info.wa + (info.alt ? '\nঅন্য নম্বর: ' + info.alt : '') + '\nসর্বমোট (ডেলিভারি চার্জ ৳' + bn(delivery) + ' সহ): ৳' + bn(goods + delivery));
+    $('h-wa').hidden = false;
+    renderMine(); renderOrders();
+    return true;
+  }
+  /* অর্ডার করুন চাপলে বিল তৈরি হয়, কনফার্ম করলে অর্ডার হয় */
+  let checkoutWork = null;
+  const coQty = function () { const q = Math.floor(Number(en($('co-qty').value))); return q > 0 ? Math.min(q, 9999) : 1; };
+  function renderCheckout() {
+    const box = $('checkout'), me = user && getUsers()[user.phone];
+    if (checkoutWork) { const cur = data.works[checkoutWork.key]; if (cur) checkoutWork = Object.assign({ key: checkoutWork.key }, cur); else checkoutWork = null; }
+    if (!checkoutWork || !me || me.type !== 'user') { checkoutWork = null; box.hidden = true; return; }
+    const w = checkoutWork, price = Number(w.price) || 0, q = coQty(), total = price * q, zEl = document.querySelector('input[name="co-zone"]:checked'), dc = zEl ? rateOf(zEl.value) : 0, grand = total + dc, adv = Math.ceil(grand * ADVANCE / 100);
+    $('co-z-in').textContent = ZONES.in + ' (ডেলিভারি চার্জ ৳' + bn(rateOf('in')) + ')'; $('co-z-out').textContent = ZONES.out + ' (ডেলিভারি চার্জ ৳' + bn(rateOf('out')) + ')';
+    $('co-delivery').textContent = zEl ? '৳' + bn(dc) : 'এলাকা বেছে নিন'; $('co-grand').textContent = '৳' + bn(grand);
+    $('co-name').textContent = w.title || w.name || 'কাজ'; $('co-desc').textContent = w.size ? 'সাইজ: ' + w.size : '';
+    $('co-img').hidden = !w.image; if (w.image) $('co-img').src = src(w.image);
+    $('co-unit').textContent = '৳' + bn(price); $('co-q').textContent = bn(q); $('co-total').textContent = '৳' + bn(total);
+    $('co-adv-label').textContent = 'অগ্রিম পেমেন্ট (' + bn(ADVANCE) + '%)'; $('co-adv').textContent = '৳' + bn(adv);
+    box.hidden = false;
+  }
+  function openCheckout(w) {
+    checkoutWork = w; $('co-qty').value = bn(1); $('h-msg').textContent = ''; $('h-wa').hidden = true;
+    const me = (user && getUsers()[user.phone]) || {};
+    $('co-cust').value = me.name || ''; $('co-addr').value = (me.profile && me.profile.address) || ''; $('co-wa').value = user ? user.phone : ''; $('co-alt').value = ''; $('co-msg').textContent = '';
+    document.querySelectorAll('input[name="co-zone"]').forEach(function (r) { r.checked = false; });
+    renderMine(); const box = $('checkout'); if (!box.hidden) box.scrollIntoView();
+  }
+  function buy(w) {
+    const u = user && getUsers()[user.phone];
+    if (!u) {
+      store.set('uap_pending', { key: w.key, at: Date.now() });
+      notice = 'অর্ডার করতে আগে লগ ইন করুন। লগ ইন করার পর বিল দেখে কনফার্ম করতে পারবেন।';
+      location.hash = 'login'; return;
+    }
+    if (u.type !== 'user') return;
+    if (location.hash !== '#order') location.hash = 'order';
+    openCheckout(w);
+  }
+  $('co-minus').addEventListener('click', function () { $('co-qty').value = bn(Math.max(1, coQty() - 1)); renderCheckout(); });
+  $('co-plus').addEventListener('click', function () { $('co-qty').value = bn(Math.min(9999, coQty() + 1)); renderCheckout(); });
+  $('co-qty').addEventListener('input', renderCheckout);
+  $('co-qty').addEventListener('blur', function () { $('co-qty').value = bn(coQty()); renderCheckout(); });
+  $('dl-save').addEventListener('click', async function () {
+    const msg = $('dl-msg'), a = en($('dl-in').value).replace(/\D/g, ''), b = en($('dl-out').value).replace(/\D/g, '');
+    if (a === '' || b === '') { msg.textContent = 'দুটি চার্জই লিখুন।'; return; }
+    await save('site', 'delivery', { in: Number(a), out: Number(b) }, msg);
+    renderAll();
+  });
+  $('co-cancel').addEventListener('click', function () { checkoutWork = null; renderCheckout(); });
+  document.querySelectorAll('input[name="co-zone"]').forEach(function (r) { r.addEventListener('change', renderCheckout); });
+  $('co-confirm').addEventListener('click', function () {
+    if (!checkoutWork) return;
+    const msg = $('co-msg'), name = $('co-cust').value.trim(), addr = $('co-addr').value.trim();
+    const wa = en($('co-wa').value).replace(/\D/g, ''), alt = en($('co-alt').value).replace(/\D/g, ''), z = document.querySelector('input[name="co-zone"]:checked');
+    const okNo = function (n) { return /^01\d{9}$/.test(n); };
+    if (!name) { msg.textContent = 'আপনার নাম লিখুন।'; return; }
+    if (addr.length < 5) { msg.textContent = 'ডেলিভারির পূর্ণ ঠিকানা লিখুন।'; return; }
+    if (!okNo(wa)) { msg.textContent = 'সঠিক হোয়াটসঅ্যাপ নম্বর লিখুন (১১ সংখ্যা)।'; return; }
+    if (alt && !okNo(alt)) { msg.textContent = 'অন্য মোবাইল নম্বরটি সঠিক নয়।'; return; }
+    if (!z) { msg.textContent = 'ডেলিভারি এলাকা বেছে নিন (ঢাকার ভিতরে বা বাইরে)।'; return; }
+    msg.textContent = '';
+    const w = checkoutWork, q = coQty(); checkoutWork = null;
+    if (!placeOrder(w, q, { name: name, addr: addr, wa: wa, alt: alt, zone: z.value })) { checkoutWork = w; renderCheckout(); return; }
+    renderCheckout(); $('h-msg').scrollIntoView();
+  });
+  function advanceForm(o) {
+    const f = document.createElement('form'); f.className = 'work-form adv-form'; f.noValidate = true;
+    const inp = document.createElement('input'); inp.type = 'text'; inp.placeholder = 'TrxID'; inp.maxLength = 20; inp.autocomplete = 'off';
+    const btn = document.createElement('button'); btn.type = 'submit'; btn.className = 'btn'; btn.textContent = 'TrxID জমা দিন';
+    const msg = document.createElement('p'); msg.className = 'note'; msg.setAttribute('role', 'status');
+    f.append(inp, btn, msg);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const trx = inp.value.trim().toUpperCase();
+      if (!/^[A-Z0-9]{6,20}$/.test(trx)) { msg.textContent = 'সঠিক TrxID লিখুন।'; return; }
+      const orders = store.get('uap_orders', []);
+      if (orders.some(function (x) { return x.trx === trx || (x.trxs || []).indexOf(trx) > -1; })) { msg.textContent = 'এই TrxID আগে ব্যবহার করা হয়েছে।'; return; }
+      const mine = orders.find(function (x) { return x.no === o.no && x.by === user.phone; });
+      if (!mine) return;
+      mine.trx = trx;
+      if (!store.set('uap_orders', orders)) { msg.textContent = 'জমা দেওয়া যায়নি।'; return; }
+      renderMine(); renderOrders();
+    });
+    return f;
+  }
+  function changeOrders(fn) {
+    if (!can('orders')) return false;
+    const orders = store.get('uap_orders', []); fn(orders); const ok = store.set('uap_orders', orders); renderOrders(); return ok;
+  }
+  function orderInfo(o) {
+    const out = [];
+    if (o.addr) out.push('ঠিকানা: ' + o.addr + (o.zone ? ' (' + o.zone + ')' : ''));
+    if (o.wa || o.alt) out.push('হোয়াটসঅ্যাপ: ' + (o.wa || '—') + (o.alt ? ' | অন্য নম্বর: ' + o.alt : ''));
+    if (o.delivery != null) out.push('পণ্য ৳' + bn(o.goods) + ' + ডেলিভারি চার্জ ৳' + bn(o.delivery));
+    return out.map(function (t) { const p = document.createElement('p'); p.textContent = t; return p; });
+  }
+  function renderOrders() {
+    const box = $('order-list'); box.textContent = '';
+    const nn = $('new-order-note'), cnt = can('orders') ? store.get('uap_orders', []).filter(function (o) { return o.status === STATUS[0]; }).length : 0;
+    nn.hidden = !cnt; nn.textContent = cnt ? 'নতুন অর্ডার এসেছে: ' + bn(cnt) + 'টি (কনফার্ম হয়েছে, প্রসেসিংয়ের অপেক্ষায়)' : '';
+    if (!can('orders')) return;
+    store.get('uap_orders', []).slice().reverse().forEach(function (o) {
+      const item = document.createElement('div'); item.className = 'order';
+      const h = document.createElement('b'); h.textContent = 'অর্ডার ' + bn(o.no) + ': ' + o.name + (o.phone ? ' (' + o.phone + ')' : '');
+      const w = document.createElement('p'); w.textContent = o.work;
+      const on = document.createElement('p'); on.textContent = 'অর্ডারের তারিখ: ' + (o.at ? when(o.at) : 'লেখা নেই') + (o.delivered ? ' | ডেলিভারি হয়েছে: ' + when(o.delivered) : ' | ডেলিভারি বাকি');
+      const m = document.createElement('p'); m.textContent = 'মোট ৳' + bn(o.total) + ', অগ্রিম ৳' + bn(o.paid) + ', বাকি ৳' + bn(o.total - o.paid);
+      const money = document.createElement('div'); money.className = 'money';
+      const tl = document.createElement('label'), t = document.createElement('input'), pl = document.createElement('label'), pd = document.createElement('input'), sv = document.createElement('button');
+      t.inputMode = pd.inputMode = 'numeric'; t.value = o.total; pd.value = o.paid; tl.append('মোট ', t); pl.append('অগ্রিম ', pd);
+      sv.type = 'button'; sv.className = 'link-btn'; sv.textContent = 'টাকা সংরক্ষণ';
+      sv.addEventListener('click', function () {
+        const total = Number(en(t.value)), paid = Number(en(pd.value));
+        if (!(total >= 0 && paid >= 0 && paid <= total)) { $('order-msg').textContent = 'টাকার হিসাব ঠিক করে লিখুন।'; return; }
+        setPaid(o.no, function (all) { all.forEach(function (x) { if (x.no === o.no) { x.total = total; x.paid = paid; } }); });
+      });
+      money.append(tl, pl, sv);
+      const sel = document.createElement('select'); sel.setAttribute('aria-label', 'অর্ডারের অবস্থা');
+      STATUS.forEach(function (t) { sel.add(new Option(t, t, false, t === o.status)); });
+      sel.addEventListener('change', function () { changeOrders(function (all) { all.forEach(function (x) { if (x.no === o.no) { x.status = sel.value; if (sel.value === STATUS[3]) x.delivered = x.delivered || Date.now(); else delete x.delivered; } }); }); });
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'link-btn'; del.textContent = 'মুছুন';
+      del.addEventListener('click', function () {
+        if (del.dataset.sure) changeOrders(function (all) { all.splice(all.findIndex(function (x) { return x.no === o.no; }), 1); });
+        else { del.dataset.sure = '1'; del.textContent = 'নিশ্চিত হলে আবার চাপ দিন'; }
+      });
+      item.append(h, on, w); orderInfo(o).forEach(function (p) { item.appendChild(p); });
+      if (o.image && o.image.indexOf('data:image/') === 0) {
+        const pic = document.createElement('img'); pic.className = 'order-pic'; pic.src = o.image; pic.alt = 'কাস্টমারের নমুনা';
+        const dl = document.createElement('a'); dl.href = o.image; dl.download = 'order-' + o.no + (o.image.indexOf('image/webp') > 0 ? '.webp' : '.jpg'); dl.textContent = 'নমুনা ডাউনলোড';
+        item.append(pic, dl);
+      }
+      const dateLabel = document.createElement('label'), date = document.createElement('input');
+      date.type = 'date'; date.value = o.date || ''; dateLabel.append('ডেলিভারি দেওয়ার তারিখ: ', date);
+      date.addEventListener('change', function () { changeOrders(function (all) { all.forEach(function (x) { if (x.no === o.no) x.date = date.value; }); }); });
+      const line = document.createElement('p'); line.append(dateLabel);
+      item.append(m, money, line, sel, ' ', del);
+      const adv = advanceOf(o);
+      if (adv > 0) {
+        const ap = document.createElement('p');
+        ap.textContent = 'অগ্রিম ৳' + bn(adv) + (o.paid >= adv ? ': পাওয়া গেছে' : o.trx ? ': TrxID ' + o.trx + ' যাচাইয়ের অপেক্ষায়' : ': এখনো দেওয়া হয়নি');
+        item.appendChild(ap);
+        if (o.trx && o.paid < adv) {
+          const okb = document.createElement('button'); okb.type = 'button'; okb.className = 'btn'; okb.textContent = 'অগ্রিম যাচাই করে নিশ্চিত';
+          okb.addEventListener('click', function () {
+            setPaid(o.no, function (all) { all.forEach(function (x) { if (x.no === o.no && x.trx) { x.paid = Math.max(Number(x.paid) || 0, advanceOf(x)); x.trxs = (x.trxs || []).concat(x.trx); delete x.trx; } }); });
+          });
+          item.appendChild(okb);
+        }
+      }
+      box.appendChild(item);
+    });
+  }
+  /* ordering from the home page */
+  function renderMine() {
+    const box = $('my-orders'); box.textContent = '';
+    const me = user && getUsers()[user.phone], customer = !!(me && me.type === 'user');
+    $('order').hidden = !!me && !customer; $('order-guest').hidden = !!user; $('home-order').hidden = !customer; $('my-title').hidden = !customer;
+    if (!customer) { $('h-wa').hidden = true; $('h-msg').textContent = ''; checkoutWork = null; $('checkout').hidden = true; return; }
+    renderCheckout();
+    store.get('uap_orders', []).filter(function (o) { return o.by === user.phone; }).reverse().forEach(function (o) {
+      const item = document.createElement('div'); item.className = 'order';
+      const h = document.createElement('b'); h.textContent = 'অর্ডার ' + bn(o.no) + (o.at ? ' (' + when(o.at) + ')' : '');
+      const w = document.createElement('p'); w.textContent = o.work;
+      const steps = document.createElement('div'); steps.className = 'steps'; const idx = STATUS.indexOf(o.status);
+      STATUS.forEach(function (t, i) { const s = document.createElement('span'); s.className = 'step' + (i <= idx ? ' done' : ''); s.textContent = t; steps.appendChild(s); });
+      const st = document.createElement('p'); st.textContent = 'বর্তমান অবস্থা: ' + o.status + (o.delivered ? ' | ডেলিভারি হয়েছে: ' + when(o.delivered) : o.date ? ' | ডেলিভারির তারিখ: ' + o.date : '');
+      item.append(h, w, steps, st); orderInfo(o).forEach(function (p) { item.appendChild(p); });
+      if (o.total) { const m = document.createElement('p'); m.textContent = 'মোট ৳' + bn(o.total) + ', বাকি ৳' + bn(o.total - o.paid); item.appendChild(m); }
+      const adv = advanceOf(o), paidAdv = (Number(o.paid) || 0) >= adv;
+      if (adv > 0) {
+        const ap = document.createElement('p');
+        if (paidAdv) ap.textContent = 'অগ্রিম (' + bn(ADVANCE) + '%) ৳' + bn(adv) + ' পাওয়া গেছে।';
+        else if (o.trx) ap.textContent = 'অগ্রিম ৳' + bn(adv) + ': TrxID ' + o.trx + ' যাচাইয়ের অপেক্ষায়।';
+        else ap.textContent = 'অগ্রিম পেমেন্ট: ৳' + bn(adv) + ' (' + bn(ADVANCE) + '%)। বিকাশ, নগদ বা রকেটে ' + bn(PAY_NO) + ' নম্বরে সেন্ড মানি করে TrxID দিন।';
+        item.appendChild(ap);
+        if (!paidAdv && !o.trx) item.appendChild(advanceForm(o));
+      }
+      box.appendChild(item);
+    });
+  }
+  $('home-order').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const what = $('h-what').value.trim(), qty = Number(en($('h-qty').value)), note = $('h-note').value.trim(), msg = $('h-msg');
+    const u = user && getUsers()[user.phone];
+    if (!u) { location.hash = 'login'; return; }
+    if (u.type !== 'user') return;
+    if (!what || !(qty > 0)) { msg.textContent = 'কী অর্ডার করবেন ও পরিমাণ লিখুন।'; return; }
+    const work = what + ' × ' + bn(qty) + (note ? ', ' + note : '');
+    let image = '';
+    const f = $('h-file').files[0];
+    if (f) {
+      if (!f.type.startsWith('image/') || f.size > 5 * 1024 * 1024) { msg.textContent = '৫ এমবি-র মধ্যে একটি ছবি দিন।'; return; }
+      try { image = await shrink(f); } catch (err) { msg.textContent = 'ছবিটি পড়া যায়নি।'; return; }
+    }
+    const orders = store.get('uap_orders', []);
+    const no = orders.reduce(function (n, x) { return Math.max(n, x.no); }, 0) + 1;
+    orders.push({ no: no, at: Date.now(), image: image, by: user.phone, name: u.name, phone: user.phone, work: work, total: 0, paid: 0, date: '', status: STATUS[0] });
+    if (!store.set('uap_orders', orders)) { msg.textContent = 'অর্ডার সংরক্ষণ করা যায়নি।'; return; }
+    e.target.reset(); msg.textContent = 'অর্ডার লেখা হয়েছে। দোকানে পৌঁছাতে নিচের হোয়াটসঅ্যাপ লিঙ্কে চাপ দিয়ে পাঠান।';
+    $('h-wa').href = 'https://wa.me/8801810052986?text=' + encodeURIComponent('অর্ডার: ' + work + '\nনাম: ' + u.name + '\nমোবাইল: ' + user.phone + (image ? '\nনমুনা ছবি আলাদা করে পাঠাচ্ছি।' : ''));
+    $('h-wa').hidden = false; if (image) msg.textContent += ' নমুনা ছবিটিও চ্যাটে যুক্ত করে দিন।'; renderMine(); renderOrders();
+  });
+
+  /* accounts and pages */
+  const PERMS = [['edit', 'হোম পেজের লেখা সম্পাদনা'], ['works', 'কাজ আপলোড ও মোছা'], ['orders', 'অর্ডার ম্যানেজমেন্ট'], ['samples', 'নমুনার ছবি'], ['logo', 'লোগো পরিবর্তন'], ['sections', 'হোম পেজের অংশ দেখানো বা লুকানো']];
+  const getUsers = function () {
+    const users = store.get('uap_users', {}), keys = Object.keys(users);
+    if (keys.length && !keys.some(function (k) { return users[k].admin; })) { const k = keys.find(function (x) { return users[x].type !== 'user'; }); if (k) { users[k].admin = users[k].approved = true; store.set('uap_users', users); } }
+    return users;
+  };
+  function can(perm) {
+    const u = user && getUsers()[user.phone];
+    if (perm === 'cats' || perm === 'apply' || perm === 'accounts') return !!(u && u.admin && u.approved);
+    return !!(u && u.type !== 'user' && u.approved && (u.admin || (active(u) && (u.perms || []).indexOf(perm) > -1)));
+  }
+  const HOURS = 12;
+  function active(u) { return (u.until || 0) > Date.now(); }
+  const when = function (t) { return new Date(t).toLocaleString('bn-BD', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }); };
+  function renderPay(u) {
+    $('pay-card').hidden = !u || !!u.admin || u.type === 'user';
+    if (!u || u.admin || u.type === 'user') return;
+    $('pay-status').textContent = active(u) ? 'আপনার সেবা চালু আছে, ' + when(u.until) + ' পর্যন্ত।' : u.trx ? 'আপনার পেমেন্ট (TrxID: ' + u.trx + ') যাচাইয়ের অপেক্ষায় আছে।' : 'আপনার সেবা বন্ধ আছে। চালু করতে ৫০ টাকা পেমেন্ট করুন (মেয়াদ ১২ ঘন্টা)।';
+  }
+  $('pay-open').addEventListener('click', function () { $('pay-form').hidden = !$('pay-form').hidden; });
+  $('pay-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const trx = $('pay-trx').value.trim().toUpperCase(), users = getUsers(), u = user && users[user.phone], msg = $('pay-msg');
+    if (!u) return;
+    if (!/^[A-Z0-9]{6,20}$/.test(trx)) { msg.textContent = 'সঠিক TrxID লিখুন।'; return; }
+    if (Object.keys(users).some(function (k) { return users[k].trx === trx || (users[k].paid || []).indexOf(trx) > -1; })) { msg.textContent = 'এই TrxID আগে ব্যবহার করা হয়েছে।'; return; }
+    u.trx = trx; store.set('uap_users', users); e.target.reset(); e.target.hidden = true; msg.textContent = 'জমা হয়েছে। অ্যাডমিন যাচাই করে সেবা চালু করবেন।'; renderPay(u);
+  });
+  /* switch services off by themselves when the time runs out */
+  let wasActive = false;
+  setInterval(function () {
+    const u = user && getUsers()[user.phone], now = !!(u && active(u));
+    if (wasActive && !now) { if (!can('edit')) editing(false); route(); }
+    wasActive = now;
+  }, 1000);
+  function change(phone, fn) { const users = getUsers(); if (!user || !users[user.phone] || !users[user.phone].admin) return; fn(users); store.set('uap_users', users); renderUsers(); }
+  function renderUsers() {
+    const box = $('user-list'), users = getUsers(); box.textContent = '';
+    Object.keys(users).forEach(function (phone) {
+      const u = users[phone], card = document.createElement('div'); card.className = 'card';
+      const h = document.createElement('h3'); h.textContent = u.name + (u.business ? ', ' + u.business : '') + ' (' + phone + ')'; card.appendChild(h);
+      if (u.type === 'user') {
+        const note = document.createElement('p'); note.className = 'note'; note.textContent = 'ইন্ডিভিজুয়াল ইউজার, অনুমোদন লাগে না';
+        const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'link-btn'; rm.textContent = 'অ্যাকাউন্ট মুছুন';
+        rm.addEventListener('click', function () {
+          if (rm.dataset.sure) change(phone, function (all) { delete all[phone]; });
+          else { rm.dataset.sure = '1'; rm.textContent = 'নিশ্চিত হলে আবার চাপ দিন'; }
+        });
+        card.append(note, rm); box.appendChild(card); return;
+      }
+      const state = document.createElement('p'); state.className = 'note'; state.textContent = u.admin ? 'অ্যাডমিন, সব অনুমতি আছে' : u.approved ? 'অনুমোদিত' : 'অনুমোদনের অপেক্ষায়'; card.appendChild(state);
+      if (!u.admin) {
+        const ok = document.createElement('button'); ok.type = 'button'; ok.className = 'btn'; ok.textContent = u.approved ? 'অনুমোদন বাতিল করুন' : 'অনুমোদন দিন';
+        ok.addEventListener('click', function () { change(phone, function (all) { all[phone].approved = !u.approved; }); });
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'link-btn'; del.textContent = 'অ্যাকাউন্ট মুছুন';
+        del.addEventListener('click', function () {
+          if (del.dataset.sure) change(phone, function (all) { delete all[phone]; });
+          else { del.dataset.sure = '1'; del.textContent = 'নিশ্চিত হলে আবার চাপ দিন'; }
+        });
+        card.append(ok, del);
+        const info = document.createElement('p');
+        info.textContent = (active(u) ? 'চালু আছে ' + when(u.until) + ' পর্যন্ত' : 'সেবা বন্ধ') + (u.trx ? ' | নতুন পেমেন্ট TrxID: ' + u.trx : '');
+        const on = document.createElement('button'); on.type = 'button'; on.className = 'btn'; on.textContent = '১২ ঘন্টার জন্য চালু করুন';
+        on.disabled = !u.approved;
+        on.addEventListener('click', function () {
+          change(phone, function (all) {
+            const x = all[phone];
+            x.until = Date.now() + HOURS * 3600 * 1000;
+            if (x.trx) { x.paid = (x.paid || []).concat(x.trx); delete x.trx; }
+          });
+        });
+        const off = document.createElement('button'); off.type = 'button'; off.className = 'link-btn'; off.textContent = 'এখনই বন্ধ করুন';
+        off.hidden = !active(u);
+        off.addEventListener('click', function () { change(phone, function (all) { delete all[phone].until; }); });
+        const free = document.createElement('button'); free.type = 'button'; free.className = 'btn'; free.textContent = 'টাকা ছাড়া সব সেবা চালু করুন';
+        free.disabled = !u.approved;
+        free.addEventListener('click', function () {
+          change(phone, function (all) {
+            all[phone].perms = PERMS.map(function (p) { return p[0]; });
+            all[phone].until = Date.now() + HOURS * 3600 * 1000;
+          });
+        });
+        card.append(info, on, free, off);
+        PERMS.forEach(function (perm) {
+          const l = document.createElement('label'), c = document.createElement('input'); l.className = 'perm';
+          c.type = 'checkbox'; c.checked = (u.perms || []).indexOf(perm[0]) > -1;
+          c.addEventListener('change', function () {
+            change(phone, function (all) {
+              const rest = (all[phone].perms || []).filter(function (x) { return x !== perm[0]; });
+              all[phone].perms = c.checked ? rest.concat(perm[0]) : rest;
+            });
+          });
+          l.append(c, ' ' + perm[1]); card.appendChild(l);
+        });
+      }
+      box.appendChild(card);
+    });
+  }
+  window.addEventListener('storage', function (e) { if (e.key === 'uap_users') route(); });
+  const phoneOf = function (id) { return en($(id).value).replace(/\D/g, ''); };
+  async function hash(text) {
+    if (window.crypto && crypto.subtle) {
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+    }
+    let h = 5381; for (const c of text) h = (h * 33 + c.codePointAt(0)) >>> 0; return String(h);
+  }
+  let notice = '';
+  function route() {
+    let h = location.hash.slice(1);
+    const account = user && getUsers()[user.phone];
+    if (user && !(account && account.approved)) { user = null; store.set('uap_session', null); editing(false); }
+    const admin = !!(user && account.admin), biz = !!(user && account.type !== 'user');
+    if (user && !biz && ['dashboard', 'upload', 'settings', 'orders', 'login', 'register'].indexOf(h) > -1) { location.hash = 'order'; return; }
+    if (h === 'orders' && user && !can('orders')) { location.hash = 'dashboard'; return; }
+    if (h === 'settings' && user && !admin) { location.hash = 'dashboard'; return; }
+    if (h === 'cashmemo' && user && !admin) { location.hash = 'accounts'; return; }
+    if (h === 'upload' && user && !can('works')) { location.hash = 'dashboard'; return; }
+    if (!user && (h === 'dashboard' || h === 'upload' || h === 'settings' || h === 'orders' || h === 'profile' || h === 'accounts' || h === 'cashmemo')) { notice = 'আগে লগ ইন করুন।'; location.hash = 'login'; return; }
+    const auth = !user && (h === 'login' || h === 'register'), dash = biz && (h === 'dashboard' || h === 'orders' || h === 'upload' || h === 'login' || h === 'register');
+    $('drawer').hidden = $('shade').hidden = !auth;
+    const settings = admin && h === 'settings';
+    const uploading = dash && h === 'upload';
+    $('upload').hidden = !uploading;
+    const ordering = dash && h === 'orders';
+    $('orders').hidden = !ordering;
+    const svc = h === 'services';
+    $('services').hidden = !svc;
+    $('dashboard').hidden = !dash || settings || uploading || ordering || svc; $('settings').hidden = !settings; const prof = h === 'profile' && !!user;
+    $('profile').hidden = !prof; if (prof) renderProfile();
+    const app = h === 'apply';
+    $('apply').hidden = !app; if (app) renderApps();
+    const acc = h === 'accounts';
+    $('accounts').hidden = !acc; if (acc) renderAccounts();
+    const cmp = admin && h === 'cashmemo';
+    $('cashmemo').hidden = !cmp; if (cmp && !cmReady) { cmReady = true; cmReset(); }
+    document.querySelector('main').hidden = dash || settings || svc || prof || app || acc || cmp;
+    renderOrders();
+    if (settings) { editing(false); renderUsers(); }
+    if (dash) editing(false);
+    if (auth) {
+      $('login-form').hidden = h !== 'login'; $('register-form').hidden = h !== 'register';
+      $('tab-login').toggleAttribute('aria-current', h === 'login'); $('tab-register').toggleAttribute('aria-current', h === 'register');
+      $('auth-msg').textContent = notice; notice = '';
+    }
+    document.querySelectorAll('[data-guest]').forEach(function (x) { x.hidden = !!user; });
+    document.querySelectorAll('[data-user]').forEach(function (x) { x.hidden = !biz; });
+    $('logout').hidden = !user;
+    $('nav-orders').hidden = !can('orders'); $('nav-order').hidden = biz;
+    renderMine(); syncBuy(); renderServices();
+    $('who').textContent = user ? user.name : '';
+    $('nav-settings').hidden = !admin; $('nav-upload').hidden = !can('works'); $('nav-profile').hidden = !user; $('nav-acc').hidden = !user; $('nav-cm').hidden = !admin;
+    document.querySelectorAll('[data-perm]').forEach(function (x) { x.hidden = !can(x.dataset.perm); });
+    const me = user && getUsers()[user.phone];
+    renderPay(me); wasActive = !!(me && active(me));
+    syncBrandName();
+    if (dash) scrollTo(0, 0);
+    else if (!auth && h && $(h)) $(h).scrollIntoView();
+  }
+  /* website name = the admin's business name */
+  function syncBrandName() {
+    const a = myAccount();
+    if (!a || !a.admin || !a.approved) return;
+    const patch = {}, pr = a.profile || {};
+    if (a.business && data.name !== a.business) patch.name = a.business;
+    if (pr.logo && data.logo !== pr.logo) patch.logo = pr.logo;
+    const owner = { photo: pr.photo || '', name: a.name || '', business: a.business || '', bio: pr.bio || '', address: pr.address || '', email: pr.email || '' };
+    if (JSON.stringify(owner) !== JSON.stringify(data.owner)) patch.owner = owner;
+    if (Object.keys(patch).length) save('site', 'brand', patch);
+  }
+  /* profile: photo, logo, name, business and details */
+  const myAccount = function () { return user && getUsers()[user.phone]; };
+  function saveProfile(patch, msg) {
+    const users = getUsers(), a = user && users[user.phone];
+    if (!a) return false;
+    a.profile = Object.assign({}, a.profile || {}, patch);
+    if (!store.set('uap_users', users)) { if (msg) msg.textContent = 'সংরক্ষণ করা যায়নি।'; return false; }
+    renderProfile(); syncBrandName(); return true;
+  }
+  function renderProfile() {
+    const a = myAccount(); if (!a) return;
+    const p = a.profile || {}, biz = a.type !== 'user';
+    const pic = function (img, empty, src) { img.hidden = !src; img.src = src || ''; empty.hidden = !!src; };
+    pic($('p-photo-img'), $('p-photo-empty'), p.photo);
+    pic($('p-logo-img'), $('p-logo-empty'), p.logo);
+    $('p-logo-box').hidden = !biz; $('p-logo-tools').hidden = !biz;
+    $('pf-biz-row').hidden = !biz;
+    $('pf-name').value = a.name || ''; $('pf-biz').value = a.business || ''; $('pf-phone').value = user.phone;
+    $('pf-email').value = p.email || ''; $('pf-address').value = p.address || ''; $('pf-bio').value = p.bio || '';
+  }
+  function pictureButton(kind, remove, msgId, label) {
+    return async function () {
+      const msg = $(msgId);
+      if (remove) { saveProfile({ [kind]: '' }, msg); msg.textContent = label + ' সরানো হয়েছে।'; return; }
+      const f = picked($('p-' + kind + '-file'), msg); if (!f) return;
+      msg.textContent = 'যোগ হচ্ছে...';
+      try { if (saveProfile({ [kind]: await putImage(f) }, msg)) { msg.textContent = label + ' পরিবর্তন হয়েছে।'; $('p-' + kind + '-file').value = ''; } }
+      catch (e) { msg.textContent = label + ' যোগ করা যায়নি।'; }
+    };
+  }
+  $('p-photo-save').addEventListener('click', pictureButton('photo', false, 'p-photo-msg', 'ছবি'));
+  $('p-logo-save').addEventListener('click', pictureButton('logo', false, 'p-logo-msg', 'লোগো'));
+  $('profile-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const a = myAccount(), msg = $('pf-msg'); if (!a) return;
+    const biz = a.type !== 'user', name = $('pf-name').value.trim(), business = $('pf-biz').value.trim(), email = $('pf-email').value.trim();
+    if (!name) { msg.textContent = 'আপনার নাম লিখুন।'; return; }
+    if (biz && !business) { msg.textContent = 'ব্যবসার নাম লিখুন।'; return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'সঠিক ইমেইল লিখুন।'; return; }
+    const users = getUsers(), u = users[user.phone];
+    u.name = name; if (biz) u.business = business;
+    u.profile = Object.assign({}, u.profile || {}, { email: email, address: $('pf-address').value.trim(), bio: $('pf-bio').value.trim() });
+    if (!store.set('uap_users', users)) { msg.textContent = 'সংরক্ষণ করা যায়নি।'; return; }
+    user.name = name; store.set('uap_session', user); $('who').textContent = name;
+    msg.textContent = 'তথ্য সংরক্ষিত হয়েছে।'; renderProfile(); syncBrandName();
+  });
+
+  $('register-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const name = $('r-name').value.trim(), phone = phoneOf('r-phone'), pass = $('r-pass').value, msg = $('auth-msg');
+    const users = store.get('uap_users', {});
+    const type = e.target.querySelector('input[name="r-kind"]:checked').value, business = $('r-biz').value.trim();
+    if (!name || phone.length !== 11 || pass.length < 6) { msg.textContent = 'নাম, ১১ সংখ্যার মোবাইল নম্বর ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।'; return; }
+    if (type === 'biz' && !business) { msg.textContent = 'ব্যবসার নাম লিখুন।'; return; }
+    if (users[phone]) { msg.textContent = 'এই নম্বরে আগে থেকেই অ্যাকাউন্ট আছে।'; return; }
+    if (fauth && !otpDone) {
+      const btn = $('r-submit'); btn.disabled = true;
+      try {
+        if (!otpConf || otpPhone !== phone) {
+          msg.textContent = 'ওটিপি পাঠানো হচ্ছে...';
+          if (!window.rcv) window.rcv = new firebase.auth.RecaptchaVerifier('recaptcha', { size: 'invisible' });
+          otpConf = await fauth.signInWithPhoneNumber('+88' + phone, window.rcv); otpPhone = phone;
+          $('r-otp-row').hidden = false; $('r-otp').focus(); $('r-submit').textContent = 'সাবমিট';
+          msg.textContent = 'আপনার মোবাইলে ওটিপি পাঠানো হয়েছে। কোডটি লিখে আবার "সাবমিট" চাপুন।';
+        } else {
+          await otpConf.confirm($('r-otp').value.trim()); otpDone = true;
+        }
+      } catch (err) {
+        if (!otpDone) { msg.textContent = otpConf ? 'ওটিপি মেলেনি। আবার চেষ্টা করুন।' : 'ওটিপি পাঠানো যায়নি। নম্বর ঠিক আছে কিনা দেখে আবার চেষ্টা করুন।'; if (!otpConf && window.rcv) { try { window.rcv.clear(); } catch (x) {} window.rcv = null; } }
+      }
+      btn.disabled = false;
+      if (!otpDone) return;
+    }
+    const first = type === 'biz' && !Object.keys(users).some(function (k) { return users[k].admin; });
+    users[phone] = { name: name, type: type, business: type === 'biz' ? business : '', hash: await hash(phone + ':' + pass), admin: first, approved: type === 'user' || first, perms: [] };
+    store.set('uap_users', users); e.target.reset(); otpDone = false; otpConf = null; $('r-otp-row').hidden = true; $('r-submit').textContent = 'রেজিস্ট্রেশন করুন';
+    $('l-phone').value = phone; $('r-biz-row').hidden = true; notice = first || type === 'user' ? 'রেজিস্ট্রেশন হয়েছে। এবার লগ ইন করুন।' : 'রেজিস্ট্রেশন হয়েছে। অ্যাডমিন অনুমোদন দিলে লগ ইন করতে পারবেন।'; location.hash = 'login';
+  });
+  $('login-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    const phone = phoneOf('l-phone'), u = getUsers()[phone];
+    if (!u || u.hash !== await hash(phone + ':' + $('l-pass').value)) { $('auth-msg').textContent = 'মোবাইল নম্বর বা পাসওয়ার্ড মেলেনি।'; return; }
+    if (!u.approved) { $('auth-msg').textContent = 'আপনার অ্যাকাউন্ট এখনো অনুমোদন পায়নি।'; return; }
+    user = { name: u.name, phone: phone }; store.set('uap_session', user); e.target.reset();
+    const pend = store.get('uap_pending', null); store.set('uap_pending', null);
+    if (u.type === 'user' && pend && Date.now() - pend.at < 30 * 60 * 1000 && data.works[pend.key]) openCheckout(Object.assign({ key: pend.key }, data.works[pend.key])); location.hash = u.type === 'user' ? 'order' : 'dashboard';
+  });
+  $('logout').addEventListener('click', function () { user = null; store.set('uap_session', null); editing(false); location.hash = 'top'; route(); });
+  window.addEventListener('hashchange', route);
+  document.querySelectorAll('input[name="r-kind"]').forEach(function (r) { r.addEventListener('change', function () { $('r-biz-row').hidden = r.value !== 'biz'; }); });
+
+  data = Object.assign(data, store.get('uap_site', {}));
+  renderAll(); route();
+
+  if (window.claude) { db = await window.claude.use('db'); assets = await window.claude.use('assets'); }
+  else if (window.firebase) {
+    try {
+      firebase.initializeApp(FIREBASE_CONFIG); fauth = firebase.auth(); fauth.languageCode = 'bn';
+      try { await fauth.signInAnonymously(); } catch (e) {}
+      db = firebase.firestore(); fire = true;
+      SHARED.forEach(function (k) {
+        db.doc('kv/' + k).onSnapshot(function (s) {
+          if (!s.exists) { const mine = store.get(k, null); if (mine && Object.keys(mine).length) { db.doc('kv/' + k).set({ v: mine }); } return; }
+          fromRemote = true; store.set(k, s.data().v); fromRemote = false;
+          if (typeof route === 'function') route();
+        });
+      });
+    } catch (e) { db = null; fire = false; fauth = null; }
+  }
+  {
+    if (db) {
+      data = { samples: {}, content: { texts: {}, hidden: [] }, logo: null, name: '', owner: null, delivery: {}, works: {}, cats: {} };
+      db.doc('site/content').onSnapshot(function (s) { if (s.exists) { data.content = Object.assign({ texts: {}, hidden: [] }, s.data()); renderAll(); } });
+      db.doc('site/brand').onSnapshot(function (s) { data.logo = s.exists ? s.data().logo : null; data.name = s.exists ? (s.data().name || '') : ''; data.owner = s.exists ? (s.data().owner || null) : null; renderAll(); });
+      db.doc('site/delivery').onSnapshot(function (s) { data.delivery = s.exists ? s.data() : {}; renderAll(); });
+      [['works', 'works'], ['categories', 'cats'], ['samples', 'samples']].forEach(function (c) {
+        db.collection(c[0]).onSnapshot(function (snap) {
+          const o = {}; snap.docs.forEach(function (d) { const v = d.data(); o[v.id || 'slot' + v.slot] = v; });
+          data[c[1]] = o; renderAll();
+        });
+      });
+    }
+  }
+})();
+</script>
+
+<script>
+/* লাইভ মেরুন ব্যাকগ্রাউন্ড ওয়ালপেপার */
+(function () {
+  const cv = document.getElementById('live-bg'); if (!cv || !cv.getContext) return;
+  const cx = cv.getContext('2d');
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, t = 0, last = 0, raf = 0;
+  const orbs = [
+    { c: '200,30,70', r: .55, sx: .00011, sy: .00009, px: 0.1, py: 0.2, a: .55 },
+    { c: '128,0,32', r: .65, sx: .00008, sy: .00012, px: 1.7, py: 0.9, a: .7 },
+    { c: '240,150,90', r: .38, sx: .00013, sy: .00010, px: 3.1, py: 2.4, a: .28 },
+    { c: '255,110,140', r: .42, sx: .00009, sy: .00014, px: 4.4, py: 1.3, a: .3 },
+    { c: '90,6,24', r: .7, sx: .00007, sy: .00008, px: 2.2, py: 3.6, a: .8 },
+    { c: '232,194,122', r: .3, sx: .00012, sy: .00011, px: 5.2, py: 4.1, a: .2 }
+  ];
+  let dots = [];
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.max(24, Math.min(60, Math.round(W * H / 22000)));
+    dots = [];
+    for (let i = 0; i < n; i++) dots.push({
+      x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 3.2,
+      v: 6 + Math.random() * 16, d: Math.random() * 6.28, ph: Math.random() * 6.28,
+      gold: Math.random() < .4
+    });
+  }
+  function draw() {
+    const g = cx.createLinearGradient(0, 0, W * Math.cos(t * .00005 + 1), H);
+    g.addColorStop(0, '#2a040c'); g.addColorStop(.5, '#5a0b1e'); g.addColorStop(1, '#350610');
+    cx.globalCompositeOperation = 'source-over'; cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    cx.globalCompositeOperation = 'lighter';
+    const m = Math.max(W, H);
+    orbs.forEach(function (o) {
+      const x = W * (.5 + .45 * Math.sin(t * o.sx * 6 + o.px)), y = H * (.5 + .45 * Math.cos(t * o.sy * 6 + o.py));
+      const r = m * o.r * (1 + .08 * Math.sin(t * .0004 + o.px));
+      const rg = cx.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, 'rgba(' + o.c + ',' + (o.a * .55) + ')'); rg.addColorStop(1, 'rgba(' + o.c + ',0)');
+      cx.fillStyle = rg; cx.fillRect(0, 0, W, H);
+    });
+    cx.globalCompositeOperation = 'source-over';
+    for (let k = 0; k < 3; k++) {
+      cx.beginPath(); cx.moveTo(0, H);
+      for (let x = 0; x <= W; x += 24) cx.lineTo(x, H * (.72 + k * .08) + Math.sin(x * .004 + t * .0005 * (k + 1) + k * 2) * 26 + Math.sin(x * .011 - t * .0007) * 10);
+      cx.lineTo(W, H); cx.closePath();
+      cx.fillStyle = 'rgba(' + (k === 1 ? '232,194,122' : '255,255,255') + ',' + (.035 + k * .012) + ')'; cx.fill();
+    }
+    dots.forEach(function (p) {
+      const tw = .5 + .5 * Math.sin(t * .002 + p.ph);
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832);
+      cx.fillStyle = p.gold ? 'rgba(240,205,140,' + (.15 + .5 * tw) + ')' : 'rgba(255,210,215,' + (.12 + .4 * tw) + ')';
+      cx.shadowColor = p.gold ? 'rgba(240,205,140,.8)' : 'rgba(255,170,185,.8)'; cx.shadowBlur = 10 * p.r / 3;
+      cx.fill(); cx.shadowBlur = 0;
+    });
+    const vg = cx.createRadialGradient(W / 2, H / 2, m * .25, W / 2, H / 2, m * .85);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(15,0,4,.45)');
+    cx.fillStyle = vg; cx.fillRect(0, 0, W, H);
+  }
+  function step(now) {
+    const dt = Math.min(60, now - (last || now)); last = now; t += dt;
+    dots.forEach(function (p) {
+      p.y -= p.v * dt / 1000; p.x += Math.sin(t * .0006 + p.d) * .25;
+      if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+    });
+    draw(); raf = requestAnimationFrame(step);
+  }
+  function start() { cancelAnimationFrame(raf); last = 0; if (still) { draw(); } else raf = requestAnimationFrame(step); }
+  window.addEventListener('resize', function () { size(); start(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) cancelAnimationFrame(raf); else start(); });
+  size(); start();
+})();
+</script>
+</body>
+</html>
